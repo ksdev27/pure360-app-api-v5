@@ -1,0 +1,437 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Client Lifecycle
+  version: 3.0.0
+tags:
+  -     name: Client Lifecycle
+paths:
+  "/api/v3/client_allow_suspend":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_allow_suspend
+      description: "Controller: `ClientSuspension/allow_suspend`"
+      operationId: post__api_v3_client_allow_suspend
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                rssid:
+                  type: string
+                region_id:
+                  type: integer
+                suspension_start_date:
+                  type: string
+                suspension_duration:
+                  type: string
+                duration_type:
+                  type: string
+                check_overlap:
+                  type: string
+              required:
+                - region_id
+                - rssid
+                - suspension_duration
+                - suspension_start_date
+  "/api/v3/client_firewall":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_firewall
+      description: "Controller: `ClientFirewall/store`"
+      operationId: post__api_v3_client_firewall
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/client_form":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: 8.8 Client Form
+      description: "Controller: `ClientForm/client_form`"
+      operationId: post__api_v3_client_form
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/client_rollback_suspension":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_rollback_suspension
+      description: "Controller: `ClientSuspension/rollback_suspension`"
+      operationId: post__api_v3_client_rollback_suspension
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                suspension_id:
+                  type: integer
+              required:
+                - suspension_id
+  "/api/v3/client_status":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_status
+      description: "Controller: `admin/Client/status`"
+      operationId: post__api_v3_client_status
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/client_suspend":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_suspend
+      description: "Controller: `ClientSuspension/suspend`"
+      operationId: post__api_v3_client_suspend
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                form_version:
+                  type: string
+                rssid:
+                  type: string
+                mbo_client_uid:
+                  type: string
+                client_id:
+                  type: integer
+                region_id:
+                  type: integer
+                suspension_start_date:
+                  type: string
+                suspension_end_date:
+                  type: string
+                suspension_duration:
+                  type: string
+                type:
+                  type: string
+                webform_id:
+                  type: integer
+                duration_type:
+                  type: string
+                check_overlap:
+                  type: string
+                uploaded_files:
+                  type: string
+                suspend_services:
+                  type: string
+                reason_type:
+                  type: string
+                reason_text:
+                  type: string
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                email:
+                  type: string
+                contact_number:
+                  type: string
+                payment_type:
+                  type: string
+                paid_status:
+                  type: string
+                amount:
+                  type: string
+                waive_remark:
+                  type: string
+                override:
+                  type: string
+                agreements:
+                  type: string
+                staff_id:
+                  type: integer
+  "/api/v3/client_suspend_order_update":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_suspend_order_update
+      description: "Controller: `ClientSuspension/suspend_order_update`"
+      operationId: post__api_v3_client_suspend_order_update
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                order_checkout_key:
+                  type: string
+                order_status:
+                  type: string
+                suspension_id:
+                  type: integer
+                rssid:
+                  type: string
+              required:
+                - order_checkout_key
+                - order_status
+                - rssid
+                - suspension_id
+  "/api/v3/client_suspend_state_updated_send_email":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_suspend_state_updated_send_email
+      description: "Controller: `ClientSuspension/suspend_state_updated_send_email`"
+      operationId: post__api_v3_client_suspend_state_updated_send_email
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                state:
+                  type: string
+                reject_reason:
+                  type: string
+                other_reason:
+                  type: string
+                suspension_id:
+                  type: integer
+              required:
+                - other_reason
+                - reject_reason
+  "/api/v3/client_terminate":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_terminate
+      description: "Controller: `ClientTermination/terminate`"
+      operationId: post__api_v3_client_terminate
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                rssid:
+                  type: string
+                client_id:
+                  type: integer
+                mbo_client_uid:
+                  type: string
+                form_version:
+                  type: string
+                reason_type:
+                  type: string
+                reason_text:
+                  type: string
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                email:
+                  type: string
+                contact_number:
+                  type: string
+                improvement:
+                  type: string
+                recommendation_score:
+                  type: string
+                terminate_date:
+                  type: string
+                terminate_services:
+                  type: string
+                agree_application_submission:
+                  type: string
+                agree_approval_knowledge:
+                  type: string
+  "/api/v3/client_travel":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_travel
+      description: "Controller: `ClientTravel/store`"
+      operationId: post__api_v3_client_travel
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/client_unsuspend":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_unsuspend
+      description: "Controller: `ClientSuspension/unsuspend`"
+      operationId: post__api_v3_client_unsuspend
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                form_version:
+                  type: string
+                staff_id:
+                  type: integer
+  "/api/v3/client_unsuspendable_statuses":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_unsuspendable_statuses
+      description: "Controller: `ClientSuspension/unsuspendable_statuses`"
+      operationId: post__api_v3_client_unsuspendable_statuses
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                mbo_client_uid:
+                  type: string
+  "/api/v3/client_verify":
+    post:
+      tags:
+        - Client Lifecycle
+      summary: POST /api/v3/client_verify
+      description: "Controller: `ClientVerify/verify`"
+      operationId: post__api_v3_client_verify
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

@@ -1,0 +1,64 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Mini App
+  version: 3.0.0
+tags:
+  -     name: Mini App
+paths:
+  "/api/v3/checkIfMember":
+    post:
+      tags:
+        - Mini App
+      summary: POST /api/v3/checkIfMember
+      description: "Controller: `MpMiniAppController/checkIfMember`"
+      operationId: post__api_v3_checkIfMember
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/getReferralInfo":
+    post:
+      tags:
+        - Mini App
+      summary: POST /api/v3/getReferralInfo
+      description: "Controller: `MpMiniAppController/getReferralInfo`"
+      operationId: post__api_v3_getReferralInfo
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

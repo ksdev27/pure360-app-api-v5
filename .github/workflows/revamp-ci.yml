@@ -1,0 +1,40 @@
+name: Revamp API CI
+
+on:
+  push:
+    paths:
+      - 'Revamp/**'
+      - '.github/workflows/revamp-ci.yml'
+  pull_request:
+    paths:
+      - 'Revamp/**'
+      - '.github/workflows/revamp-ci.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Revamp
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_mysql, redis
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Copy environment
+        run: cp .env.example .env && php artisan key:generate
+
+      - name: Run Pint
+        run: vendor/bin/pint --test
+
+      - name: Run tests
+        run: vendor/bin/phpunit

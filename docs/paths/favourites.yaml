@@ -1,0 +1,147 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Favourites
+  version: 3.0.0
+tags:
+  -     name: Favourites
+paths:
+  "/api/v3/add_favourite":
+    post:
+      tags:
+        - Favourites
+      summary: 5.1 Add Favourite
+      description: "Controller: `Client_favourites/addFav`"
+      operationId: post__api_v3_add_favourite
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                favourite_type:
+                  type: string
+                id:
+                  type: string
+  "/api/v3/get_favourite_class_type":
+    get:
+      tags:
+        - Favourites
+      summary: 5.4 Get Favourite Class Type
+      description: "Controller: `Client_favourites/get_favourite_class_type`"
+      operationId: get__api_v3_get_favourite_class_type
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_favourite_location":
+    get:
+      tags:
+        - Favourites
+      summary: 5.3 Get Favourite Teacher
+      description: "Controller: `Client_favourites/get_favourite_location`"
+      operationId: get__api_v3_get_favourite_location
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_favourite_teacher":
+    get:
+      tags:
+        - Favourites
+      summary: 5.3 Get Favourite Teacher
+      description: "Controller: `Client_favourites/get_favourite_teacher`"
+      operationId: get__api_v3_get_favourite_teacher
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/remove_favourite":
+    post:
+      tags:
+        - Favourites
+      summary: 5.2 Remove Favourite
+      description: "Controller: `Client_favourites/remove_favourite`"
+      operationId: post__api_v3_remove_favourite
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                favourite_type:
+                  type: string
+                id:
+                  type: string
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

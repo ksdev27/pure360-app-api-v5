@@ -1,0 +1,43 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - v5 Profile
+  version: 5.0.0
+tags:
+  - name: V5 Profile
+paths:
+  /api/v5/profile:
+    get:
+      tags: [V5 Profile]
+      summary: Get profile
+      security:
+        - sanctum: []
+      responses:
+        '200':
+          description: Success
+    put:
+      tags: [V5 Profile]
+      summary: Update profile
+      security:
+        - sanctum: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                gender:
+                  type: string
+                preferred_language:
+                  type: integer
+      responses:
+        '200':
+          description: Success
+components:
+  securitySchemes:
+    sanctum:
+      type: http
+      scheme: bearer

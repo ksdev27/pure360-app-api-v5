@@ -1,0 +1,21 @@
+securitySchemes:
+  XToken:
+    type: apiKey
+    in: header
+    name: X-Token
+    description: Application token
+  XDate:
+    type: apiKey
+    in: header
+    name: X-Date
+    description: Request timestamp
+  XAuthorization:
+    type: apiKey
+    in: header
+    name: X-Authorization
+    description: "User session (username:hash)"
+  XJwtToken:
+    type: apiKey
+    in: header
+    name: X-Jwt-Token
+    description: JWT user token

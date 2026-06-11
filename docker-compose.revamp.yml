@@ -1,0 +1,38 @@
+services:
+  nginx:
+    image: nginx:1.20-alpine
+    ports:
+      - '8081:80'
+    volumes:
+      - ./src:/var/www/html
+      - ./Revamp:/var/www/revamp
+      - ./containers_config/nginx.revamp.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php-fpm
+      - revamp-fpm
+    networks:
+      - app-api
+
+  php-fpm:
+    build:
+      context: ./src
+      target: fpm_server
+    volumes:
+      - ./src:/var/www/html
+    networks:
+      - app-api
+
+  revamp-fpm:
+    build:
+      context: ./Revamp
+      dockerfile: docker/Dockerfile
+      target: fpm_server
+    volumes:
+      - ./Revamp:/var/www/revamp
+    environment:
+      LEGACY_CI_BASE_URL: http://nginx
+    networks:
+      - app-api
+
+networks:
+  app-api:

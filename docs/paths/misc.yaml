@@ -1,0 +1,247 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Misc
+  version: 3.0.0
+tags:
+  -     name: Misc
+paths:
+  "/api/v3/getMboAvialiableClientService":
+    get:
+      tags:
+        - Misc
+      summary: GET /api/v3/getMboAvialiableClientService
+      description: "Controller: `Testing/getMboAvialiableClientService`"
+      operationId: get__api_v3_getMboAvialiableClientService
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_app_badge_count":
+    get:
+      tags:
+        - Misc
+      summary: GET /api/v3/get_app_badge_count
+      description: "Controller: `AppBadgeCount/get_app_badge_count`"
+      operationId: get__api_v3_get_app_badge_count
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: type
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_campaign_punch_in_challenge":
+    get:
+      tags:
+        - Misc
+      summary: Punch In Challenge get all data
+      description: "Controller: `CampaignPunchInChallenge/get_campaign_punch_in_challenge`"
+      operationId: get__api_v3_get_campaign_punch_in_challenge
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: campaign_key
+          in: query
+          schema:
+            type: string
+        -
+          name: campaign_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_client_service":
+    get:
+      tags:
+        - Misc
+      summary: 7.14 Get Client Info (Client Profile - Service)
+      description: "Controller: `User/get_client_service`"
+      operationId: get__api_v3_get_client_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+    post:
+      tags:
+        - Misc
+      summary: 7.14 Get Client Info (Client Profile - Service)
+      description: "Controller: `User/get_client_service`"
+      operationId: post__api_v3_get_client_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                staff_id:
+                  type: integer
+                client_id:
+                  type: integer
+                rss_id:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                page:
+                  type: integer
+                per_page:
+                  type: string
+                type:
+                  type: string
+                region_id:
+                  type: integer
+              required:
+                - password
+                - staff_id
+                - username
+  "/api/v3/get_possible_book_credit":
+    get:
+      tags:
+        - Misc
+      summary: get the possible book credit of client
+      description: "Controller: `ResetCredit/getPossibleBookCredit`"
+      operationId: get__api_v3_get_possible_book_credit
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: credit
+          in: query
+          schema:
+            type: string
+        -
+          name: at_date
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/updateNotifications":
+    post:
+      tags:
+        - Misc
+      summary: 4.1 Update Notification
+      description: "Controller: `Notification/notification_update`"
+      operationId: post__api_v3_updateNotifications
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                notification_id:
+                  type: string
+                action:
+                  type: string
+                region_id:
+                  type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

@@ -1,0 +1,64 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Mbo
+  version: 3.0.0
+tags:
+  -     name: Mbo
+paths:
+  "/api/v3/buy_client_service":
+    post:
+      tags:
+        - Mbo
+      summary: 10.1 Update Client Setting
+      description: "Controller: `Mbo/buy_client_service`"
+      operationId: post__api_v3_buy_client_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/update_client_service":
+    post:
+      tags:
+        - Mbo
+      summary: 10.2 Update Client Setting
+      description: "Controller: `Mbo/update_client_service`"
+      operationId: post__api_v3_update_client_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

@@ -1,0 +1,110 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - v5 Auth
+  version: 5.0.0
+tags:
+  - name: V5 Auth
+paths:
+  /api/v5/auth/login:
+    post:
+      tags: [V5 Auth]
+      summary: Login and issue Sanctum Bearer token
+      operationId: v5_auth_login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [region_id]
+              properties:
+                region_id:
+                  type: integer
+                  enum: [1, 2, 3, 4]
+                username:
+                  type: string
+                password:
+                  type: string
+                wechat_open_id:
+                  type: string
+                uuid:
+                  type: string
+                otp:
+                  type: string
+                device_name:
+                  type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/V5AuthResponse'
+  /api/v5/auth/logout:
+    post:
+      tags: [V5 Auth]
+      summary: Revoke current token
+      security:
+        - sanctum: []
+      responses:
+        '200':
+          description: Success
+  /api/v5/auth/me:
+    get:
+      tags: [V5 Auth]
+      summary: Current authenticated user
+      security:
+        - sanctum: []
+      responses:
+        '200':
+          description: Success
+  /api/v5/admin/auth/login:
+    post:
+      tags: [V5 Auth]
+      summary: Admin staff login (admin ability token)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [region_id, staff_id]
+              properties:
+                region_id:
+                  type: integer
+                staff_id:
+                  type: integer
+      responses:
+        '200':
+          description: Success
+components:
+  securitySchemes:
+    sanctum:
+      type: http
+      scheme: bearer
+      bearerFormat: Sanctum
+  schemas:
+    V5AuthResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: integer
+            message:
+              type: string
+        data:
+          type: object
+          properties:
+            token:
+              type: string
+            token_type:
+              type: string
+            user:
+              type: object
+        meta:
+          type: object
+          properties:
+            api_version:
+              type: string

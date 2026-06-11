@@ -1,0 +1,112 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Reset Credit
+  version: 3.0.0
+tags:
+  -     name: Reset Credit
+paths:
+  "/api/v3/get_reset_credit_history":
+    get:
+      tags:
+        - Reset Credit
+      summary: get the reset credit history of client
+      description: "Controller: `ResetCredit/getResetCreditHistory`"
+      operationId: get__api_v3_get_reset_credit_history
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: location_ids
+          in: query
+          schema:
+            type: string
+        -
+          name: post_date
+          in: query
+          schema:
+            type: string
+        -
+          name: type
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_reset_credit_rule":
+    get:
+      tags:
+        - Reset Credit
+      summary: get the reset credit deduction rule
+      description: "Controller: `ResetCredit/getResetCreditRule`"
+      operationId: get__api_v3_get_reset_credit_rule
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_reset_credit_summary":
+    get:
+      tags:
+        - Reset Credit
+      summary: get the reset credit summary of client
+      description: "Controller: `ResetCredit/getResetCreditSummary`"
+      operationId: get__api_v3_get_reset_credit_summary
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

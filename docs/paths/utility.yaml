@@ -1,0 +1,77 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Utility
+  version: 3.0.0
+tags:
+  -     name: Utility
+paths:
+  "/api/create_locker_sticker":
+    get:
+      tags:
+        - Utility
+      summary: GET /api/create_locker_sticker
+      description: "Controller: `QrCodeGenerator/generate`"
+      operationId: get__api_create_locker_sticker
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: location_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: location_code
+          in: query
+          schema:
+            type: string
+        -
+          name: gender
+          in: query
+          schema:
+            type: string
+        -
+          name: prefix
+          in: query
+          schema:
+            type: string
+        -
+          name: from
+          in: query
+          schema:
+            type: string
+        -
+          name: to
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

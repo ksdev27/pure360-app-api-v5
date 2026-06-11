@@ -1,0 +1,317 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - App Text
+  version: 3.0.0
+tags:
+  -     name: App Text
+paths:
+  "/api/v3/get_buddy_referral_text":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_buddy_referral_text
+      description: "Controller: `BuddyReferral/get_buddy_referral_text`"
+      operationId: get__api_v3_get_buddy_referral_text
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_fuze_detail":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_fuze_detail
+      description: "Controller: `AppText/get_fuze_detail`"
+      operationId: get__api_v3_get_fuze_detail
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_points_faq":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_points_faq
+      description: "Controller: `AppText/get_points_faq`"
+      operationId: get__api_v3_get_points_faq
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_points_history":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_points_history
+      description: "Controller: `MsCrm/points_history`"
+      operationId: get__api_v3_get_points_history
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: memberBarcode
+          in: query
+          schema:
+            type: string
+        -
+          name: type
+          in: query
+          schema:
+            type: string
+        -
+          name: language
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_points_tnc":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_points_tnc
+      description: "Controller: `AppText/get_points_tnc`"
+      operationId: get__api_v3_get_points_tnc
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_popup_modal":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_popup_modal
+      description: "Controller: `AppText/get_popup_modal`"
+      operationId: get__api_v3_get_popup_modal
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: button_status
+          in: query
+          schema:
+            type: string
+  "/api/v3/get_privacy_policy":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_privacy_policy
+      description: "Controller: `AppText/get_privacy_policy`"
+      operationId: get__api_v3_get_privacy_policy
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_referral_text":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_referral_text
+      description: "Controller: `BuddyReferral/get_buddy_referral`"
+      operationId: get__api_v3_get_referral_text
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_referral_text_for_dev":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_referral_text_for_dev
+      description: "Controller: `BuddyReferral/get_buddy_referral`"
+      operationId: get__api_v3_get_referral_text_for_dev
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_referral_url":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_referral_url
+      description: "Controller: `BuddyReferral/get_buddy_referral_url`"
+      operationId: get__api_v3_get_referral_url
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_terms_service":
+    get:
+      tags:
+        - App Text
+      summary: GET /api/v3/get_terms_service
+      description: "Controller: `AppText/get_terms_service`"
+      operationId: get__api_v3_get_terms_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

@@ -1,0 +1,207 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Events Alerts
+  version: 3.0.0
+tags:
+  -     name: Events Alerts
+paths:
+  "/api/v3/get_alert":
+    get:
+      tags:
+        - Events Alerts
+      summary: GET /api/v3/get_alert
+      description: "Controller: `Alert/get_alert`"
+      operationId: get__api_v3_get_alert
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_copywriting_urls":
+    get:
+      tags:
+        - Events Alerts
+      summary: GET /api/v3/get_copywriting_urls
+      description: "Controller: `Copywriting/get_copywriting_urls`"
+      operationId: get__api_v3_get_copywriting_urls
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: type
+          in: query
+          schema:
+            type: string
+  "/api/v3/get_event_details":
+    get:
+      tags:
+        - Events Alerts
+      summary: GET /api/v3/get_event_details
+      description: "Controller: `EventSchedule/get_event_details`"
+      operationId: get__api_v3_get_event_details
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: event_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: teacher_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_event_filter":
+    get:
+      tags:
+        - Events Alerts
+      summary: GET /api/v3/get_event_filter
+      description: "Controller: `EventSchedule/get_event_filter`"
+      operationId: get__api_v3_get_event_filter
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_events":
+    get:
+      tags:
+        - Events Alerts
+      summary: GET /api/v3/get_events
+      description: "Controller: `EventSchedule/get_events`"
+      operationId: get__api_v3_get_events
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: event_type_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: event_type_ids
+          in: query
+          schema:
+            type: string
+        -
+          name: event_sector_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: event_sector_ids
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_penalty_alert":
+    get:
+      tags:
+        - Events Alerts
+      summary: GET /api/v3/get_penalty_alert
+      description: "Controller: `Alert/get_penalty_alert`"
+      operationId: get__api_v3_get_penalty_alert
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

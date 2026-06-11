@@ -1,0 +1,243 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Notification Push
+  version: 3.0.0
+tags:
+  -     name: Notification Push
+paths:
+  "/api/v3/check_cron_job_running":
+    post:
+      tags:
+        - Notification Push
+      summary: POST /api/v3/check_cron_job_running
+      description: "Controller: `Notification/check_cron_job_running`"
+      operationId: post__api_v3_check_cron_job_running
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/send_apps_notification_by_client":
+    post:
+      tags:
+        - Notification Push
+      summary: POST /api/v3/send_apps_notification_by_client
+      description: "Controller: `Notification/send_apps_notification_by_client`"
+      operationId: post__api_v3_send_apps_notification_by_client
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_code:
+                  type: string
+                mbo_client_uid:
+                  type: string
+                mbo_client_rssid:
+                  type: string
+              required:
+                - mbo_client_rssid
+                - mbo_client_uid
+                - region_code
+  "/api/v3/send_notification":
+    post:
+      tags:
+        - Notification Push
+      summary: POST /api/v3/send_notification
+      description: "Controller: `V2AdminPanel/send_notification`"
+      operationId: post__api_v3_send_notification
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                type:
+                  type: string
+                action_type:
+                  type: string
+                booking_id:
+                  type: integer
+                client_id:
+                  type: integer
+                ori_start_time:
+                  type: string
+                new_start_time:
+                  type: string
+                ori_appointment_type:
+                  type: string
+                new_appointment_type:
+                  type: string
+                booking_ids:
+                  type: integer
+                event_id:
+                  type: integer
+  "/api/v3/send_notification_by_client":
+    post:
+      tags:
+        - Notification Push
+      summary: POST /api/v3/send_notification_by_client
+      description: "Controller: `Notification/send_notification_by_client`"
+      operationId: post__api_v3_send_notification_by_client
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_code:
+                  type: string
+                mbo_client_uid:
+                  type: string
+                mbo_client_rssid:
+                  type: string
+              required:
+                - mbo_client_rssid
+                - mbo_client_uid
+                - region_code
+  "/api/v3/send_notification_by_staff_app_user":
+    post:
+      tags:
+        - Notification Push
+      summary: POST /api/v3/send_notification_by_staff_app_user
+      description: "Controller: `StaffNotifications/send_notification_by_staff_app_user`"
+      operationId: post__api_v3_send_notification_by_staff_app_user
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+                en_title:
+                  type: string
+                zh_hk_title:
+                  type: string
+                zh_cn_title:
+                  type: string
+                zh_tw_title:
+                  type: string
+                region_code:
+                  type: string
+                en_content:
+                  type: string
+                zh_hk_content:
+                  type: string
+                zh_cn_content:
+                  type: string
+                zh_tw_content:
+                  type: string
+              required:
+                - email
+                - en_title
+                - zh_cn_title
+                - zh_hk_title
+                - zh_tw_title
+  "/api/v3/trigger_send_email":
+    get:
+      tags:
+        - Notification Push
+      summary: GET /api/v3/trigger_send_email
+      description: "Controller: `Testing/trigger_send_email`"
+      operationId: get__api_v3_trigger_send_email
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/trigger_send_notification":
+    get:
+      tags:
+        - Notification Push
+      summary: GET /api/v3/trigger_send_notification
+      description: "Controller: `Notification/trigger_send_notification`"
+      operationId: get__api_v3_trigger_send_notification
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

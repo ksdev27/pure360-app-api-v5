@@ -1,0 +1,935 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Catalog
+  version: 3.0.0
+tags:
+  -     name: Catalog
+paths:
+  "/api/v3/app_logo":
+    get:
+      tags:
+        - Catalog
+      summary: GET /api/v3/app_logo
+      description: "Controller: `AppLogo/get_app_logo`"
+      operationId: get__api_v3_app_logo
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_filter_list":
+    get:
+      tags:
+        - Catalog
+      summary: 2.13 Get Filter
+      description: "Controller: `FilterList/filterList`"
+      operationId: get__api_v3_get_filter_list
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_language":
+    get:
+      tags:
+        - Catalog
+      summary: 2.18 Get Language - Web
+      description: "Controller: `Language/languages`"
+      operationId: get__api_v3_get_language
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_location_id":
+    get:
+      tags:
+        - Catalog
+      summary: 2.15 Get Location ID
+      description: "Controller: `Location/get_location_id`"
+      operationId: get__api_v3_get_location_id
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: web_location_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_location_notice":
+    get:
+      tags:
+        - Catalog
+      summary: 2.14 Get Location Notice
+      description: "Controller: `Location/get_location_notice`"
+      operationId: get__api_v3_get_location_notice
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: location_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: web_location_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/schedule_tab":
+    get:
+      tags:
+        - Catalog
+      summary: 11.0 Get app schedule tab data
+      description: "Controller: `AppScheduleTab/get_init_data`"
+      operationId: get__api_v3_schedule_tab
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: is_subtab
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_badge":
+    get:
+      tags:
+        - Catalog
+      summary: GET /api/v3/view_badge
+      description: "Controller: `Badge/view_badge`"
+      operationId: get__api_v3_view_badge
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: is_group
+          in: query
+          schema:
+            type: string
+        -
+          name: is_achieved
+          in: query
+          schema:
+            type: string
+        -
+          name: is_seen
+          in: query
+          schema:
+            type: string
+        -
+          name: badge_category_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: sort_order
+          in: query
+          schema:
+            type: string
+        -
+          name: start_date
+          in: query
+          schema:
+            type: string
+        -
+          name: end_date
+          in: query
+          schema:
+            type: string
+        -
+          name: start_date_op
+          in: query
+          schema:
+            type: string
+        -
+          name: end_date_op
+          in: query
+          schema:
+            type: string
+        -
+          name: include_future
+          in: query
+          schema:
+            type: string
+        -
+          name: include_past
+          in: query
+          schema:
+            type: string
+        -
+          name: availability_status
+          in: query
+          schema:
+            type: string
+  "/api/v3/view_badge_detail":
+    get:
+      tags:
+        - Catalog
+      summary: GET /api/v3/view_badge_detail
+      description: "Controller: `Badge/view_badge_detail`"
+      operationId: get__api_v3_view_badge_detail
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: badge_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_badge_eligibility":
+    get:
+      tags:
+        - Catalog
+      summary: GET /api/v3/view_badge_eligibility
+      description: "Controller: `Badge/view_badge_eligibility`"
+      operationId: get__api_v3_view_badge_eligibility
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: badge_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: staff_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_badge_tree":
+    get:
+      tags:
+        - Catalog
+      summary: GET /api/v3/view_badge_tree
+      description: "Controller: `Badge/view_badge_tree`"
+      operationId: get__api_v3_view_badge_tree
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: badge_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_booking_history":
+    get:
+      tags:
+        - Catalog
+      summary: 3.3 View Booking History
+      description: "Controller: `BookingHistory/bookingHistory`"
+      operationId: get__api_v3_view_booking_history
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: sector
+          in: query
+          schema:
+            type: string
+        -
+          name: webTag
+          in: query
+          schema:
+            type: string
+        -
+          name: return
+          in: query
+          schema:
+            type: string
+        -
+          name: page
+          in: query
+          schema:
+            type: string
+        -
+          name: per_page
+          in: query
+          schema:
+            type: string
+        -
+          name: s_date
+          in: query
+          schema:
+            type: string
+        -
+          name: e_date
+          in: query
+          schema:
+            type: string
+        -
+          name: order_by
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_class_category":
+    get:
+      tags:
+        - Catalog
+      summary: GET /api/v3/view_class_category
+      description: "Controller: `ClassCategory/class_category`"
+      operationId: get__api_v3_view_class_category
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_class_mood":
+    get:
+      tags:
+        - Catalog
+      summary: View Class Mood
+      description: "Controller: `ClassMood/class_mood`"
+      operationId: get__api_v3_view_class_mood
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_classtype":
+    get:
+      tags:
+        - Catalog
+      summary: 2.8 View Classtype
+      description: "Controller: `ClassType/classtype`"
+      operationId: get__api_v3_view_classtype
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_level":
+    get:
+      tags:
+        - Catalog
+      summary: 2.11 View Level
+      description: "Controller: `level/level`"
+      operationId: get__api_v3_view_level
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_location":
+    get:
+      tags:
+        - Catalog
+      summary: 2.9 View Location
+      description: "Controller: `location/location`"
+      operationId: get__api_v3_view_location
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_my_purchase":
+    get:
+      tags:
+        - Catalog
+      summary: GET /api/v3/view_my_purchase
+      description: "Controller: `User/get_client_service`"
+      operationId: get__api_v3_view_my_purchase
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+    post:
+      tags:
+        - Catalog
+      summary: POST /api/v3/view_my_purchase
+      description: "Controller: `User/get_client_service`"
+      operationId: post__api_v3_view_my_purchase
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                staff_id:
+                  type: integer
+                client_id:
+                  type: integer
+                rss_id:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                page:
+                  type: integer
+                per_page:
+                  type: string
+                type:
+                  type: string
+                region_id:
+                  type: integer
+              required:
+                - password
+                - staff_id
+                - username
+  "/api/v3/view_pillar":
+    get:
+      tags:
+        - Catalog
+      summary: 2.12 View Pillar
+      description: "Controller: `pillar/pillar`"
+      operationId: get__api_v3_view_pillar
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_region":
+    get:
+      tags:
+        - Catalog
+      summary: 2.10 View Region
+      description: "Controller: `region/region`"
+      operationId: get__api_v3_view_region
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: sector
+          in: query
+          schema:
+            type: string
+  "/api/v3/view_schedule":
+    get:
+      tags:
+        - Catalog
+      summary: 2.6 View Schedule
+      description: "Controller: `Schedule/viewschedule`"
+      operationId: get__api_v3_view_schedule
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: sector
+          in: query
+          schema:
+            type: string
+        -
+          name: location_ids
+          in: query
+          schema:
+            type: string
+        -
+          name: teacher_ids
+          in: query
+          schema:
+            type: string
+        -
+          name: class_type_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: class_type_ids
+          in: query
+          schema:
+            type: string
+        -
+          name: teacher_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: level_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: pillar_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: filter_type
+          in: query
+          schema:
+            type: string
+        -
+          name: class_category
+          in: query
+          schema:
+            type: string
+        -
+          name: days
+          in: query
+          schema:
+            type: string
+        -
+          name: api_version
+          in: query
+          schema:
+            type: string
+        -
+          name: is_vaccinated
+          in: query
+          schema:
+            type: string
+        -
+          name: is_append_lang
+          in: query
+          schema:
+            type: string
+        -
+          name: is_web
+          in: query
+          schema:
+            type: string
+        -
+          name: is_mini_club
+          in: query
+          schema:
+            type: string
+        -
+          name: type_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: mood_ids
+          in: query
+          schema:
+            type: string
+        -
+          name: schedule_tab_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: start_date
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: schedule_category
+          in: query
+          schema:
+            type: string
+        -
+          name: is_public
+          in: query
+          schema:
+            type: string
+        -
+          name: event_type_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: event_type_ids
+          in: query
+          schema:
+            type: string
+  "/api/v3/view_teacher":
+    get:
+      tags:
+        - Catalog
+      summary: 2.7 View Teacher
+      description: "Controller: `Teacher/teacher`"
+      operationId: get__api_v3_view_teacher
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: teacher_ids
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+    post:
+      tags:
+        - Catalog
+      summary: 2.7 View Teacher
+      description: "Controller: `Teacher/teacher`"
+      operationId: post__api_v3_view_teacher
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/view_up_selling_bar":
+    get:
+      tags:
+        - Catalog
+      summary: 2.17 View Up Selling Bar - Mobile
+      description: "Controller: `Dashboard/bar`"
+      operationId: get__api_v3_view_up_selling_bar
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/view_urls":
+    get:
+      tags:
+        - Catalog
+      summary: 2.16 View Urls - Mobile
+      description: "Controller: `Dashboard/url`"
+      operationId: get__api_v3_view_urls
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

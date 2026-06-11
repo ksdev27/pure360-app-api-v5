@@ -1,0 +1,435 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Profile
+  version: 3.0.0
+tags:
+  -     name: Profile
+paths:
+  "/api/v3/bind_wechat":
+    post:
+      tags:
+        - Profile
+      summary: 6.6 Bind WeChat
+      description: "Controller: `User/bind_wechat`"
+      operationId: post__api_v3_bind_wechat
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                wechat_open_id:
+                  type: string
+                wechat_union_id:
+                  type: integer
+              required:
+                - password
+                - username
+  "/api/v3/client/enews/subscription":
+    post:
+      tags:
+        - Profile
+      summary: Update client enews subsciption setting
+      description: "Controller: `ENews/client_subscription`"
+      operationId: post__api_v3_client_enews_subscription
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/client/password":
+    post:
+      tags:
+        - Profile
+      summary: POST /api/v3/client/password
+      description: "Controller: `User/update_client_password`"
+      operationId: post__api_v3_client_password
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+              required:
+                - password
+                - username
+  "/api/v3/client/services":
+    post:
+      tags:
+        - Profile
+      summary: POST /api/v3/client/services
+      description: "Controller: `admin/Client/services`"
+      operationId: post__api_v3_client_services
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/generate_pdf":
+    post:
+      tags:
+        - Profile
+      summary: POST /api/v3/generate_pdf
+      description: "Controller: `RenewMembership/generate_pdf`"
+      operationId: post__api_v3_generate_pdf
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/get_client_info":
+    get:
+      tags:
+        - Profile
+      summary: 6.3 Get Client Info (Customer Portal)
+      description: "Controller: `User/get_client_info`"
+      operationId: get__api_v3_get_client_info
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: is_mobile
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: is_fitness
+          in: query
+          schema:
+            type: string
+        -
+          name: is_yoga
+          in: query
+          schema:
+            type: string
+        -
+          name: screen_capture
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_client_qrcode":
+    get:
+      tags:
+        - Profile
+      summary: 6.5 Get Client QR Code
+      description: "Controller: `User/get_client_qrcode`"
+      operationId: get__api_v3_get_client_qrcode
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: is_fitness
+          in: query
+          schema:
+            type: string
+        -
+          name: is_yoga
+          in: query
+          schema:
+            type: string
+        -
+          name: screen_capture
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_enews":
+    get:
+      tags:
+        - Profile
+      summary: 6.9 Get eNews Scription
+      description: "Controller: `ENews/get_enews`"
+      operationId: get__api_v3_get_enews
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_login_info":
+    post:
+      tags:
+        - Profile
+      summary: POST /api/v3/get_login_info
+      description: "Controller: `RenewMembership/get_login_info`"
+      operationId: post__api_v3_get_login_info
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                token:
+                  type: string
+  "/api/v3/update_client_info":
+    post:
+      tags:
+        - Profile
+      summary: 6.4 Update Client Info (Customer Portal)
+      description: "Controller: `User/update_client_info`"
+      operationId: post__api_v3_update_client_info
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                name:
+                  type: string
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                gender:
+                  type: string
+                email:
+                  type: string
+                address:
+                  type: string
+                district:
+                  type: string
+                postal_code:
+                  type: string
+                country:
+                  type: string
+                birthday:
+                  type: string
+                home_phone:
+                  type: string
+                work_phone:
+                  type: string
+                work_extension:
+                  type: string
+                mobile:
+                  type: string
+                mobile_phone:
+                  type: string
+                email_reminder:
+                  type: string
+                news_subscription:
+                  type: string
+                auto_waitlist:
+                  type: string
+                nickname:
+                  type: string
+                region_id:
+                  type: integer
+              required:
+                - password
+                - username
+  "/api/v3/update_client_setting":
+    post:
+      tags:
+        - Profile
+      summary: 6.2 Update Client Setting
+      description: "Controller: `User/update_client_setting`"
+      operationId: post__api_v3_update_client_setting
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                region_id:
+                  type: integer
+                language_id:
+                  type: integer
+                confirm_email:
+                  type: string
+                auto_waitlist:
+                  type: string
+                clock_view_12hr:
+                  type: string
+                direct_marketing:
+                  type: string
+                notification_type:
+                  type: string
+                notification_id:
+                  type: string
+              required:
+                - password
+                - username
+  "/api/v3/update_profile":
+    post:
+      tags:
+        - Profile
+      summary: 6.1 Update Profile
+      description: "Controller: `User/update_profile`"
+      operationId: post__api_v3_update_profile
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                picture:
+                  type: string
+              required:
+                - password
+                - username
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

@@ -1,0 +1,89 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Locker
+  version: 3.0.0
+tags:
+  -     name: Locker
+paths:
+  "/api/v3/add_locker":
+    post:
+      tags:
+        - Locker
+      summary: POST /api/v3/add_locker
+      description: "Controller: `Client_locker/add_locker`"
+      operationId: post__api_v3_add_locker
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                locker:
+                  type: string
+                location_id:
+                  type: integer
+              required:
+                - location_id
+                - locker
+  "/api/v3/delete_locker":
+    delete:
+      tags:
+        - Locker
+      summary: DELETE /api/v3/delete_locker
+      description: "Controller: `Client_locker/delete_locker`"
+      operationId: delete__api_v3_delete_locker
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+  "/api/v3/get_locker":
+    get:
+      tags:
+        - Locker
+      summary: GET /api/v3/get_locker
+      description: "Controller: `Client_locker/get_locker`"
+      operationId: get__api_v3_get_locker
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

@@ -1,0 +1,53 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Contact
+  version: 3.0.0
+tags:
+  -     name: Contact
+paths:
+  "/api/v3/contact_us/send":
+    post:
+      tags:
+        - Contact
+      summary: Update Punch In Challenge
+      description: "Controller: `ContactUs/send`"
+      operationId: post__api_v3_contact_us_send
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                type:
+                  type: string
+                content:
+                  type: string
+                version:
+                  type: string
+                language_id:
+                  type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

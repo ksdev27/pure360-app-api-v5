@@ -1,0 +1,594 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Integrations
+  version: 3.0.0
+tags:
+  -     name: Integrations
+paths:
+  "/api/v3/crontab":
+    get:
+      tags:
+        - Integrations
+      summary: GET /api/v3/crontab
+      description: "Controller: `Crontab/index`"
+      operationId: get__api_v3_crontab
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: order
+          in: query
+          schema:
+            type: string
+        -
+          name: sort
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+    post:
+      tags:
+        - Integrations
+      summary: POST /api/v3/crontab
+      description: "Controller: `Crontab/index`"
+      operationId: post__api_v3_crontab
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/crontab/{id}":
+    delete:
+      tags:
+        - Integrations
+      summary: "DELETE /api/v3/crontab/{id}"
+      description: "Controller: `Crontab/destory/$1`"
+      operationId: delete__api_v3_crontab__id_
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+    get:
+      tags:
+        - Integrations
+      summary: "GET /api/v3/crontab/{id}"
+      description: "Controller: `Crontab/info/$1`"
+      operationId: get__api_v3_crontab__id_
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+    post:
+      tags:
+        - Integrations
+      summary: "POST /api/v3/crontab/{id}"
+      description: "Controller: `Crontab/update/$1`"
+      operationId: post__api_v3_crontab__id_
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+  "/api/v3/crontab/{id}/logs":
+    get:
+      tags:
+        - Integrations
+      summary: "GET /api/v3/crontab/{id}/logs"
+      description: "Controller: `Crontab/logs/$1`"
+      operationId: get__api_v3_crontab__id__logs
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/crontab/{id}/{param}":
+    delete:
+      tags:
+        - Integrations
+      summary: "DELETE /api/v3/crontab/{id}/{param}"
+      description: "Controller: `Crontab/destory/$1/$2`"
+      operationId: delete__api_v3_crontab__id___param_
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+        -
+          name: param
+          in: path
+          required: true
+          schema:
+            type: string
+  "/api/v3/email/send":
+    post:
+      tags:
+        - Integrations
+      summary: POST /api/v3/email/send
+      description: "Controller: `Email/send`"
+      operationId: post__api_v3_email_send
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                staff_id:
+                  type: integer
+                subject:
+                  type: string
+                schedule:
+                  type: string
+                recipients:
+                  type: string
+  "/api/v3/inbody/consent_form":
+    post:
+      tags:
+        - Integrations
+      summary: Send user consent to inBody API
+      description: "Controller: `InBody/consent_form`"
+      operationId: post__api_v3_inbody_consent_form
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/inbody/get_consent":
+    get:
+      tags:
+        - Integrations
+      summary: Check if user consents to inBody analysis
+      description: "Controller: `InBody/get_consent`"
+      operationId: get__api_v3_inbody_get_consent
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/inbody/get_result_details":
+    get:
+      tags:
+        - Integrations
+      summary: "Get user's inBody analysis data"
+      description: "Controller: `InBody/get_result_details`"
+      operationId: get__api_v3_inbody_get_result_details
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: datetime
+          in: query
+          schema:
+            type: string
+        -
+          name: debug
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/inbody/get_result_list":
+    get:
+      tags:
+        - Integrations
+      summary: "Get user's inBody registration date"
+      description: "Controller: `InBody/get_result_list`"
+      operationId: get__api_v3_inbody_get_result_list
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: start_date
+          in: query
+          schema:
+            type: string
+        -
+          name: debug
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/inbody/revoke_consent":
+    post:
+      tags:
+        - Integrations
+      summary: Revokes user consent via inBody API
+      description: "Controller: `InBody/revoke_consent`"
+      operationId: post__api_v3_inbody_revoke_consent
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/notifier/webhook":
+    post:
+      tags:
+        - Integrations
+      summary: POST /api/v3/notifier/webhook
+      description: "Controller: `NotifierWebhook/index`"
+      operationId: post__api_v3_notifier_webhook
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/otp/generate":
+    post:
+      tags:
+        - Integrations
+      summary: POST /api/v3/otp/generate
+      description: "Controller: `Otp/generate`"
+      operationId: post__api_v3_otp_generate
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                language_id:
+                  type: integer
+                region_id:
+                  type: integer
+                user_type:
+                  type: string
+                channel:
+                  type: string
+                template:
+                  type: string
+                recipient:
+                  type: string
+                form_data:
+                  type: string
+                ttl:
+                  type: string
+                params:
+                  type: string
+  "/api/v3/otp/verify":
+    post:
+      tags:
+        - Integrations
+      summary: POST /api/v3/otp/verify
+      description: "Controller: `Otp/verify`"
+      operationId: post__api_v3_otp_verify
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                language_id:
+                  type: integer
+                region_id:
+                  type: integer
+                uuid:
+                  type: string
+                otp:
+                  type: string
+                form_data:
+                  type: string
+  "/api/v3/submit_pos":
+    post:
+      tags:
+        - Integrations
+      summary: POST /api/v3/submit_pos
+      description: "Controller: `RenewMembership/submit_pos`"
+      operationId: post__api_v3_submit_pos
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                language_id:
+                  type: integer
+                location_id:
+                  type: integer
+                ext_ref_location_id:
+                  type: string
+                location_code:
+                  type: string
+                signed_location_code:
+                  type: string
+                ext_ref_contact_id:
+                  type: string
+                post_date:
+                  type: string
+                vendor:
+                  type: string
+                channel_code:
+                  type: string
+                campaign_code:
+                  type: string
+                lead_source_type_code:
+                  type: string
+                contact_autopay_accounts:
+                  type: array
+  "/api/v3/video/index":
+    post:
+      tags:
+        - Integrations
+      summary: POST /api/v3/video/index
+      description: "Controller: `video/index`"
+      operationId: post__api_v3_video_index
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/video/tracking":
+    post:
+      tags:
+        - Integrations
+      summary: POST /api/v3/video/tracking
+      description: "Controller: `video/tracking`"
+      operationId: post__api_v3_video_tracking
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/wechatreferral":
+    post:
+      tags:
+        - Integrations
+      summary: POST /api/v3/wechatreferral
+      description: "Controller: `WechatReferral/index`"
+      operationId: post__api_v3_wechatreferral
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                client_id:
+                  type: integer
+                cr_id:
+                  type: integer
+                cr_contact_no:
+                  type: string
+                location_code:
+                  type: string
+                mp_id:
+                  type: integer
+                language_id:
+                  type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

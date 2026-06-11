@@ -1,0 +1,48 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - v5 Catalog
+  version: 5.0.0
+tags:
+  - name: V5 Catalog
+paths:
+  /api/v5/schedules:
+    get:
+      tags: [V5 Catalog]
+      summary: List class schedules
+      security:
+        - sanctum: []
+      parameters:
+        - name: region_id
+          in: query
+          schema:
+            type: integer
+        - name: location_id
+          in: query
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Success
+  /api/v5/teachers:
+    get:
+      tags: [V5 Catalog]
+      summary: List teachers
+      security:
+        - sanctum: []
+      responses:
+        '200':
+          description: Success
+  /api/v5/locations:
+    get:
+      tags: [V5 Catalog]
+      summary: List locations
+      security:
+        - sanctum: []
+      responses:
+        '200':
+          description: Success
+components:
+  securitySchemes:
+    sanctum:
+      type: http
+      scheme: bearer

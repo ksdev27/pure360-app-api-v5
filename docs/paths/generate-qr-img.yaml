@@ -1,0 +1,50 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Generate Qr Img
+  version: 3.0.0
+tags:
+  -     name: Generate Qr Img
+paths:
+  "/api/v3/generate-qr-img/{param}":
+    post:
+      tags:
+        - Generate Qr Img
+      summary: "POST /api/v3/generate-qr-img/{param}"
+      description: "Controller: `GenerateQR/generate_qr_image/$1`"
+      operationId: post__api_v3_generate_qr_img__param_
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+      parameters:
+        -
+          name: param
+          in: path
+          required: true
+          schema:
+            type: string
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

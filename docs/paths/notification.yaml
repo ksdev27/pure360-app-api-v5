@@ -1,0 +1,259 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Notification
+  version: 3.0.0
+tags:
+  -     name: Notification
+paths:
+  "/api/v3/get_notification_history":
+    get:
+      tags:
+        - Notification
+      summary: 4.2 Get Notification History
+      description: "Controller: `NotificationHistory/notification_history`"
+      operationId: get__api_v3_get_notification_history
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: lastUpdateTime
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/notification/category_count":
+    get:
+      tags:
+        - Notification
+      summary: GET /api/v3/notification/category_count
+      description: "Controller: `Notification/category_count`"
+      operationId: get__api_v3_notification_category_count
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: type
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/notification/count_unread":
+    get:
+      tags:
+        - Notification
+      summary: GET /api/v3/notification/count_unread
+      description: "Controller: `Notification/count_unread`"
+      operationId: get__api_v3_notification_count_unread
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: category_ids
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/notification/list":
+    get:
+      tags:
+        - Notification
+      summary: GET /api/v3/notification/list
+      description: "Controller: `Notification/list`"
+      operationId: get__api_v3_notification_list
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: eachPage
+          in: query
+          schema:
+            type: string
+        -
+          name: page
+          in: query
+          schema:
+            type: string
+        -
+          name: before
+          in: query
+          schema:
+            type: string
+        -
+          name: type
+          in: query
+          schema:
+            type: string
+        -
+          name: category_ids
+          in: query
+          schema:
+            type: string
+  "/api/v3/notification/send":
+    post:
+      tags:
+        - Notification
+      summary: POST /api/v3/notification/send
+      description: "Controller: `Notification/send`"
+      operationId: post__api_v3_notification_send
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                subject:
+                  type: string
+                body:
+                  type: string
+                target:
+                  type: string
+                schedule:
+                  type: string
+                tags:
+                  type: string
+                extras:
+                  type: string
+                staff_id:
+                  type: integer
+                display_in:
+                  type: string
+                recipients:
+                  type: string
+  "/api/v3/notification/update":
+    post:
+      tags:
+        - Notification
+      summary: POST /api/v3/notification/update
+      description: "Controller: `Notification/update`"
+      operationId: post__api_v3_notification_update
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                notification_type:
+                  type: string
+                notification_id:
+                  type: integer
+                action:
+                  type: string
+                category_ids:
+                  type: integer
+  "/api/v3/update_notifications":
+    post:
+      tags:
+        - Notification
+      summary: 4.1 Update Notification
+      description: "Controller: `Notification/notification_update`"
+      operationId: post__api_v3_update_notifications
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                notification_id:
+                  type: string
+                action:
+                  type: string
+                region_id:
+                  type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

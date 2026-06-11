@@ -1,0 +1,187 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Content
+  version: 3.0.0
+tags:
+  -     name: Content
+paths:
+  "/api/v3/get_advertisement_template":
+    get:
+      tags:
+        - Content
+      summary: GET /api/v3/get_advertisement_template
+      description: "Controller: `AdvertisementTemplate/get_advertisement_template`"
+      operationId: get__api_v3_get_advertisement_template
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: advertisement_template_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_badge_category":
+    get:
+      tags:
+        - Content
+      summary: GET /api/v3/get_badge_category
+      description: "Controller: `Badge/get_badge_category`"
+      operationId: get__api_v3_get_badge_category
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_badge_group":
+    get:
+      tags:
+        - Content
+      summary: GET /api/v3/get_badge_group
+      description: "Controller: `Badge/get_badge_group`"
+      operationId: get__api_v3_get_badge_group
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: badge_category_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_banners":
+    get:
+      tags:
+        - Content
+      summary: GET /api/v3/get_banners
+      description: "Controller: `Banner/get_banners`"
+      operationId: get__api_v3_get_banners
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: tabs
+          in: query
+          schema:
+            type: string
+  "/api/v3/get_home_banners":
+    get:
+      tags:
+        - Content
+      summary: GET /api/v3/get_home_banners
+      description: "Controller: `Banner/get_home_banners`"
+      operationId: get__api_v3_get_home_banners
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/mark_badge_seen":
+    post:
+      tags:
+        - Content
+      summary: POST /api/v3/mark_badge_seen
+      description: "Controller: `Badge/mark_badge_seen`"
+      operationId: post__api_v3_mark_badge_seen
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                badge_id:
+                  type: integer
+                region_id:
+                  type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

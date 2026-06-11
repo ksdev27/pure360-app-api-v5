@@ -1,0 +1,76 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Vaccination
+  version: 3.0.0
+tags:
+  -     name: Vaccination
+paths:
+  "/api/v3/get_vaccination_record":
+    get:
+      tags:
+        - Vaccination
+      summary: GET /api/v3/get_vaccination_record
+      description: "Controller: `ClientVaccinationRecord/get_vaccination_record`"
+      operationId: get__api_v3_get_vaccination_record
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/update_vaccination_record":
+    post:
+      tags:
+        - Vaccination
+      summary: POST /api/v3/update_vaccination_record
+      description: "Controller: `ClientVaccinationRecord/update_vaccination_record`"
+      operationId: post__api_v3_update_vaccination_record
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                first_jab_date:
+                  type: string
+                second_jab_date:
+                  type: string
+                jab_date:
+                  type: string
+                booster_jab_date:
+                  type: string
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

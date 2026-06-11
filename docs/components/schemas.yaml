@@ -1,0 +1,13 @@
+ResponseEnvelope:
+  type: object
+  properties:
+    error:
+      type: integer
+      example: 0
+      description: 0 = success
+    data:
+      type: object
+      additionalProperties: true
+    meta:
+      type: object
+      additionalProperties: true

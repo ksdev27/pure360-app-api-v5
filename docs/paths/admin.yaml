@@ -1,0 +1,2742 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Admin
+  version: 3.0.0
+tags:
+  -     name: Admin
+paths:
+  "/api/v3/add_contact_logs":
+    post:
+      tags:
+        - Admin
+      summary: 8.7 Create Contact Logs
+      description: "Controller: `ContactLogs/add_contact_logs`"
+      operationId: post__api_v3_add_contact_logs
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                mbo_rssid:
+                  type: string
+                region_id:
+                  type: integer
+                form:
+                  type: string
+                agreement:
+                  type: string
+                choice:
+                  type: string
+              required:
+                - agreement
+                - choice
+                - form
+                - mbo_rssid
+                - region_id
+  "/api/v3/add_waitlist_to_class":
+    post:
+      tags:
+        - Admin
+      summary: 7.21 Class Admin Push Waitlist to Booked
+      description: "Controller: `ClassAdmin/add_waitlist_to_class`"
+      operationId: post__api_v3_add_waitlist_to_class
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                booking_id:
+                  type: integer
+                staff_id:
+                  type: integer
+              required:
+                - booking_id
+  "/api/v3/admin/booking":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/booking
+      description: "Controller: `Booking/admin_booking`"
+      operationId: post__api_v3_admin_booking
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/cancel_booking":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/cancel_booking
+      description: "Controller: `Booking/admin_cancel_booking_v3`"
+      operationId: post__api_v3_admin_cancel_booking
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/client":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client
+      description: "Controller: `admin/Client/create`"
+      operationId: post__api_v3_admin_client
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/client/checkin":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/checkin
+      description: "Controller: `admin/Client/checkin`"
+      operationId: post__api_v3_admin_client_checkin
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/admin/client/existing":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/existing
+      description: "Controller: `admin/Client/check_existing`"
+      operationId: post__api_v3_admin_client_existing
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/client/info":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/admin/client/info
+      description: "Controller: `admin/Client/get_client_info`"
+      operationId: get__api_v3_admin_client_info
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: rssid
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: is_mobile
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/admin/client/login":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/login
+      description: "Controller: `ClientVerify/verify`"
+      operationId: post__api_v3_admin_client_login
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/client/password":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/password
+      description: "Controller: `admin/Client/password`"
+      operationId: post__api_v3_admin_client_password
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/client/purchase/service":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/purchase/service
+      description: "Controller: `admin/Client/purchase_service`"
+      operationId: post__api_v3_admin_client_purchase_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                rssid:
+                  type: string
+                region_id:
+                  type: integer
+                name:
+                  type: string
+                email:
+                  type: string
+                address:
+                  type: string
+                district:
+                  type: string
+                postal_code:
+                  type: string
+                country:
+                  type: string
+                birthday:
+                  type: string
+                home_phone:
+                  type: string
+                work_phone:
+                  type: string
+                work_extension:
+                  type: string
+                mobile_phone:
+                  type: string
+                email_reminder:
+                  type: string
+                news_subscription:
+                  type: string
+                auto_waitlist:
+                  type: string
+                zoom_account:
+                  type: string
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/client/services":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/admin/client/services
+      description: "Controller: `User/get_client_service`"
+      operationId: get__api_v3_admin_client_services
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/services
+      description: "Controller: `User/get_client_service`"
+      operationId: post__api_v3_admin_client_services
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                staff_id:
+                  type: integer
+                client_id:
+                  type: integer
+                rss_id:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                page:
+                  type: integer
+                per_page:
+                  type: string
+                type:
+                  type: string
+                region_id:
+                  type: integer
+              required:
+                - password
+                - staff_id
+                - username
+  "/api/v3/admin/client/suspension":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/suspension
+      description: "Controller: `admin/Client/suspension`"
+      operationId: post__api_v3_admin_client_suspension
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/admin/client/sync/profile":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/sync/profile
+      description: "Controller: `SyncMboData/sync_mbo_client_profile`"
+      operationId: post__api_v3_admin_client_sync_profile
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                region_id:
+                  type: integer
+                region_code:
+                  type: string
+                rssid:
+                  type: string
+                lead_id:
+                  type: integer
+                skip_search_index:
+                  type: string
+              required:
+                - region_code
+                - region_id
+                - rssid
+                - staff_id
+  "/api/v3/admin/client/sync/service":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/sync/service
+      description: "Controller: `SyncMboData/sync_mbo_client_service`"
+      operationId: post__api_v3_admin_client_sync_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                region_id:
+                  type: integer
+                rssid:
+                  type: string
+              required:
+                - region_id
+                - rssid
+                - staff_id
+  "/api/v3/admin/client/update/info":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/update/info
+      description: "Controller: `admin/Client/update_client_info`"
+      operationId: post__api_v3_admin_client_update_info
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                rssid:
+                  type: string
+                region_id:
+                  type: integer
+                name:
+                  type: string
+                email:
+                  type: string
+                address:
+                  type: string
+                district:
+                  type: string
+                postal_code:
+                  type: string
+                country:
+                  type: string
+                birthday:
+                  type: string
+                home_phone:
+                  type: string
+                work_phone:
+                  type: string
+                work_extension:
+                  type: string
+                mobile_phone:
+                  type: string
+                email_reminder:
+                  type: string
+                news_subscription:
+                  type: string
+                auto_waitlist:
+                  type: string
+                zoom_account:
+                  type: string
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/client/update/service":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/client/update/service
+      description: "Controller: `admin/ClientService/update`"
+      operationId: post__api_v3_admin_client_update_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/delete_class":
+    post:
+      tags:
+        - Admin
+      summary: 3.2 Delete class Booking
+      description: "Controller: `Classes/delete_class`"
+      operationId: post__api_v3_admin_delete_class
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                class_id:
+                  type: integer
+                staff_id:
+                  type: integer
+                cancel_booking:
+                  type: string
+              required:
+                - staff_id
+  "/api/v3/admin/get_booking_history":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/admin/get_booking_history
+      description: "Controller: `BookingHistory/admin_superBookingHistory`"
+      operationId: get__api_v3_admin_get_booking_history
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/admin/get_booking_history_by_username":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/admin/get_booking_history_by_username
+      description: "Controller: `BookingHistory/admin_superBookingHistoryByUsername`"
+      operationId: get__api_v3_admin_get_booking_history_by_username
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: username
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/admin/get_client_info":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/admin/get_client_info
+      description: "Controller: `admin/Client/get_client_info`"
+      operationId: get__api_v3_admin_get_client_info
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: rssid
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: is_mobile
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/admin/get_reset_credit_history":
+    get:
+      tags:
+        - Admin
+      summary: get the reset credit history of client using admin authorization
+      description: "Controller: `ResetCredit/getResetCreditHistoryAdmin`"
+      operationId: get__api_v3_admin_get_reset_credit_history
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/admin/get_reset_credit_summary":
+    get:
+      tags:
+        - Admin
+      summary: get the reset credit summary of client using admin authorization
+      description: "Controller: `ResetCredit/getResetCreditSummaryAdmin`"
+      operationId: get__api_v3_admin_get_reset_credit_summary
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/admin/notification/batch/push":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/notification/batch/push
+      description: "Controller: `admin/Notification/push`"
+      operationId: post__api_v3_admin_notification_batch_push
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/service/category":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/admin/service/category
+      description: "Controller: `admin/ServiceCategory/listing`"
+      operationId: get__api_v3_admin_service_category
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/admin/submit_pos":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/submit_pos
+      description: "Controller: `RenewMembership/admin_submit_pos`"
+      operationId: post__api_v3_admin_submit_pos
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/sync_class":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/sync_class
+      description: "Controller: `Classes/sync_class`"
+      operationId: post__api_v3_admin_sync_class
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                location_id:
+                  type: integer
+                staff_id:
+                  type: integer
+              required:
+                - staff_id
+  "/api/v3/admin/update_client_info":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/update_client_info
+      description: "Controller: `admin/Client/update_client_info`"
+      operationId: post__api_v3_admin_update_client_info
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                rssid:
+                  type: string
+                region_id:
+                  type: integer
+                name:
+                  type: string
+                email:
+                  type: string
+                address:
+                  type: string
+                district:
+                  type: string
+                postal_code:
+                  type: string
+                country:
+                  type: string
+                birthday:
+                  type: string
+                home_phone:
+                  type: string
+                work_phone:
+                  type: string
+                work_extension:
+                  type: string
+                mobile_phone:
+                  type: string
+                email_reminder:
+                  type: string
+                news_subscription:
+                  type: string
+                auto_waitlist:
+                  type: string
+                zoom_account:
+                  type: string
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/update_client_service_period":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/update_client_service_period
+      description: "Controller: `admin/Client/update_client_service_period`"
+      operationId: post__api_v3_admin_update_client_service_period
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin/view_schedule":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/admin/view_schedule
+      description: "Controller: `Schedule/admin_viewschedule`"
+      operationId: get__api_v3_admin_view_schedule
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/admin/zoom_account_isbind":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin/zoom_account_isbind
+      description: "Controller: `admin/Client/zoom_account_isbind`"
+      operationId: post__api_v3_admin_zoom_account_isbind
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                zoom_account:
+                  type: string
+                rssid:
+                  type: string
+                staff_id:
+                  type: integer
+                  description: Admin staff ID (required by MY_Controller)
+              required:
+                - staff_id
+  "/api/v3/admin_booking":
+    post:
+      tags:
+        - Admin
+      summary: 7.1 Admin Cancel Booking
+      description: "Controller: `Booking/admin_booking`"
+      operationId: post__api_v3_admin_booking
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/admin_cancel_booking":
+    post:
+      tags:
+        - Admin
+      summary: 7.2 Admin Cancel Booking
+      description: "Controller: `Booking/admin_cancel_booking`"
+      operationId: post__api_v3_admin_cancel_booking
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                booking_id:
+                  type: integer
+                cancel_type:
+                  type: string
+                staff_id:
+                  type: integer
+              required:
+                - booking_id
+                - cancel_type
+  "/api/v3/admin_check_in":
+    post:
+      tags:
+        - Admin
+      summary: 7.6 Admin Check In
+      description: "Controller: `CheckIn/admin_check_in`"
+      operationId: post__api_v3_admin_check_in
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                location_id:
+                  type: integer
+                is_check_in:
+                  type: boolean
+                input:
+                  type: string
+                language_id:
+                  type: integer
+                is_qr_code:
+                  type: boolean
+                qr_code:
+                  type: string
+                is_reset:
+                  type: boolean
+                override:
+                  type: string
+              required:
+                - input
+                - is_check_in
+                - location_id
+                - staff_id
+  "/api/v3/admin_check_in_by_qr_code":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/admin_check_in_by_qr_code
+      description: "Controller: `CheckIn/admin_check_in_by_qr_code`"
+      operationId: post__api_v3_admin_check_in_by_qr_code
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                location_id:
+                  type: integer
+                language_id:
+                  type: integer
+                qr_code:
+                  type: string
+                is_pos:
+                  type: boolean
+                region_id:
+                  type: integer
+  "/api/v3/admin_reset_password":
+    post:
+      tags:
+        - Admin
+      summary: 7.23 Reset User Password
+      description: "Controller: `User/reset_password`"
+      operationId: post__api_v3_admin_reset_password
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                staff_id:
+                  type: integer
+                client_id:
+                  type: integer
+              required:
+                - password
+                - staff_id
+                - username
+  "/api/v3/admin_sign_in":
+    post:
+      tags:
+        - Admin
+      summary: 7.7 Admin Sign In
+      description: "Controller: `SignIn/admin_sign_in`"
+      operationId: post__api_v3_admin_sign_in
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                booking_id:
+                  type: integer
+                type:
+                  type: string
+                sign_in:
+                  type: string
+                region_id:
+                  type: integer
+              required:
+                - booking_id
+                - region_id
+                - sign_in
+                - staff_id
+                - type
+  "/api/v3/admin_update_client_profile":
+    post:
+      tags:
+        - Admin
+      summary: 7.32 Update Client Info (Admin - Client Profile)
+      description: "Controller: `User/admin_update_client_profile`"
+      operationId: post__api_v3_admin_update_client_profile
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                staff_id:
+                  type: integer
+                client_id:
+                  type: integer
+                receive_email:
+                  type: string
+              required:
+                - client_id
+                - password
+                - staff_id
+                - username
+  "/api/v3/apply_suspension":
+    post:
+      tags:
+        - Admin
+      summary: 8.6 Apply Suspension in Pure360
+      description: "Controller: `Suspension/apply_suspension`"
+      operationId: post__api_v3_apply_suspension
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                rssid:
+                  type: string
+                region_id:
+                  type: integer
+                suspension_start_date:
+                  type: string
+                suspension_duration:
+                  type: string
+                duration_type:
+                  type: string
+              required:
+                - region_id
+                - rssid
+                - suspension_duration
+                - suspension_start_date
+  "/api/v3/batch_contact_logs":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/batch_contact_logs
+      description: "Controller: `ContactLogs/batch_contact_logs`"
+      operationId: post__api_v3_batch_contact_logs
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                client_uids:
+                  type: string
+                data:
+                  type: string
+                staff_id:
+                  type: integer
+                region_id:
+                  type: integer
+              required:
+                - client_uids
+                - data
+                - staff_id
+  "/api/v3/change_booking_service":
+    post:
+      tags:
+        - Admin
+      summary: 7.28 Change Booking Service (Class Admin)
+      description: "Controller: `ClassAdmin/change_booking_service`"
+      operationId: post__api_v3_change_booking_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                booking_id:
+                  type: integer
+                client_service_id:
+                  type: integer
+              required:
+                - booking_id
+                - client_service_id
+                - staff_id
+  "/api/v3/check_module_permission":
+    post:
+      tags:
+        - Admin
+      summary: 7.9 Check Module Permission
+      description: "Controller: `Permission/check_module_permission`"
+      operationId: post__api_v3_check_module_permission
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                scope:
+                  type: string
+                location_ids:
+                  type: integer
+              required:
+                - scope
+                - staff_id
+  "/api/v3/class_admin_add_class":
+    post:
+      tags:
+        - Admin
+      summary: 7.22 Class Admin Add Class
+      description: "Controller: `ClassAdmin/add_class`"
+      operationId: post__api_v3_class_admin_add_class
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                service_category:
+                  type: integer
+                teacher:
+                  type: integer
+                class_category:
+                  type: integer
+                class_type:
+                  type: integer
+                color_code:
+                  type: string
+                duration:
+                  type: integer
+                location:
+                  type: integer
+                date:
+                  type: string
+                time:
+                  type: string
+                online:
+                  type: integer
+                isfree:
+                  type: integer
+                public:
+                  type: integer
+                note:
+                  type: string
+                pre_book_time:
+                  type: integer
+                late_cancel:
+                  type: integer
+                t_cap:
+                  type: integer
+                o_cap:
+                  type: integer
+                w_cap:
+                  type: integer
+                no_payment:
+                  type: string
+                assistant:
+                  type: string
+                studio:
+                  type: string
+              required:
+                - assistant
+                - class_category
+                - class_type
+                - date
+                - duration
+                - isfree
+                - late_cancel
+                - location
+                - note
+                - o_cap
+                - online
+                - public
+                - service_category
+                - studio
+                - t_cap
+                - teacher
+                - time
+                - w_cap
+  "/api/v3/class_admin_count":
+    post:
+      tags:
+        - Admin
+      summary: 7.11 Get Class Admin Count
+      description: "Controller: `ClassAdmin/class_admin_count`"
+      operationId: post__api_v3_class_admin_count
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                location_ids:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+              required:
+                - end_date
+                - location_ids
+                - start_date
+  "/api/v3/class_admin_del_class":
+    post:
+      tags:
+        - Admin
+      summary: 7.29 Class Admin Delete Class
+      description: "Controller: `ClassAdmin/del_class`"
+      operationId: post__api_v3_class_admin_del_class
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                class_id:
+                  type: integer
+  "/api/v3/create_meeting":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/create_meeting
+      description: "Controller: `Zoom/create_meeting`"
+      operationId: post__api_v3_create_meeting
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                class_id:
+                  type: integer
+                region_id:
+                  type: integer
+  "/api/v3/create_temp_profile":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/create_temp_profile
+      description: "Controller: `TempProfile/create_temp_profile`"
+      operationId: post__api_v3_create_temp_profile
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_code:
+                  type: string
+                lead_id:
+                  type: integer
+                appointment_date:
+                  type: string
+                email:
+                  type: string
+                phone:
+                  type: string
+                first_name:
+                  type: string
+                last_name:
+                  type: string
+                cr_name:
+                  type: string
+              required:
+                - appointment_date
+                - email
+                - first_name
+                - lead_id
+                - phone
+                - region_code
+  "/api/v3/create_zoom_links":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/create_zoom_links
+      description: "Controller: `Zoom/zoom_link`"
+      operationId: post__api_v3_create_zoom_links
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                class_startdate:
+                  type: string
+                teacher_id:
+                  type: integer
+                meeting_id:
+                  type: integer
+                start_url:
+                  type: string
+                join_url:
+                  type: string
+                is_from_master:
+                  type: boolean
+                password:
+                  type: string
+  "/api/v3/delete_account_by_username_rssid":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/delete_account_by_username_rssid
+      description: "Controller: `User/delete_account_by_username_rssid`"
+      operationId: post__api_v3_delete_account_by_username_rssid
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                rssid:
+                  type: string
+              required:
+                - password
+                - rssid
+                - username
+  "/api/v3/get_all_logs":
+    get:
+      tags:
+        - Admin
+      summary: 7.20 Get All Contact Logs (Check In Page)
+      description: "Controller: `ContactLogs/get_all_logs`"
+      operationId: get__api_v3_get_all_logs
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: client_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_bookings_by_class":
+    post:
+      tags:
+        - Admin
+      summary: 7.5 Class Admin Get Booking History
+      description: "Controller: `ClassAdmin/get_bookings_by_class`"
+      operationId: post__api_v3_get_bookings_by_class
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                class_id:
+                  type: integer
+              required:
+                - class_id
+                - staff_id
+  "/api/v3/get_checkin_schedule":
+    post:
+      tags:
+        - Admin
+      summary: 7.3 Get Checkin Schedule
+      description: "Controller: `Schedule/get_checkin_schedule`"
+      operationId: post__api_v3_get_checkin_schedule
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                location_id:
+                  type: integer
+                staff_id:
+                  type: integer
+                language_id:
+                  type: integer
+              required:
+                - location_id
+  "/api/v3/get_class_by_date_range":
+    get:
+      tags:
+        - Admin
+      summary: "7.27 Get Classes by Date & Location (Class Admin)"
+      description: "Controller: `Schedule/get_class_by_date_range`"
+      operationId: get__api_v3_get_class_by_date_range
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: startDate
+          in: query
+          schema:
+            type: string
+        -
+          name: endDate
+          in: query
+          schema:
+            type: string
+        -
+          name: location_array
+          in: query
+          schema:
+            type: string
+        -
+          name: class_type_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: teacher_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_client_alert":
+    post:
+      tags:
+        - Admin
+      summary: 7.8 Get Client Alert
+      description: "Controller: `User/get_client_alert`"
+      operationId: post__api_v3_get_client_alert
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+              required:
+                - password
+                - username
+  "/api/v3/get_client_cancellation":
+    post:
+      tags:
+        - Admin
+      summary: 7.17 Get Client Info (Client Profile - Cancellation)
+      description: "Controller: `BookingHistory/get_client_cancellation`"
+      operationId: post__api_v3_get_client_cancellation
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                language_id:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                page:
+                  type: integer
+                per_page:
+                  type: string
+              required:
+                - staff_id
+  "/api/v3/get_client_notification":
+    post:
+      tags:
+        - Admin
+      summary: 7.33 Get Client Notification History (Admin - Client Profile)
+      description: "Controller: `NotificationHistory/get_client_notification`"
+      operationId: post__api_v3_get_client_notification
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                client_id:
+                  type: string
+                  description: client_id of clients.
+                last_modified:
+                  type: string
+                  description: datetime of last_modified. The format could be 0000-00-00.
+                staff_id:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                page:
+                  type: integer
+                per_page:
+                  type: string
+              required:
+                - client_id
+                - last_modified
+                - staff_id
+  "/api/v3/get_client_penalty":
+    post:
+      tags:
+        - Admin
+      summary: 7.30 Get Client Info (Client Profile - Service)
+      description: "Controller: `User/get_client_penalty`"
+      operationId: post__api_v3_get_client_penalty
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                client_id:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                per_page:
+                  type: integer
+                page:
+                  type: integer
+                type:
+                  type: string
+              required:
+                - password
+                - username
+  "/api/v3/get_client_profile":
+    post:
+      tags:
+        - Admin
+      summary: 7.13 Get Client Info (Client Profile - Profile)
+      description: "Controller: `User/get_client_profile`"
+      operationId: post__api_v3_get_client_profile
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                staff_id:
+                  type: integer
+                language_id:
+                  type: integer
+                client_id:
+                  type: integer
+              required:
+                - password
+                - staff_id
+                - username
+  "/api/v3/get_client_profile_from_mbo":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/get_client_profile_from_mbo
+      description: "Controller: `Testing/get_client_profile_from_mbo`"
+      operationId: get__api_v3_get_client_profile_from_mbo
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_client_schedule":
+    post:
+      tags:
+        - Admin
+      summary: 7.15 Get Client Info (Client Profile - Schedule)
+      description: "Controller: `BookingHistory/get_client_schedule`"
+      operationId: post__api_v3_get_client_schedule
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                language_id:
+                  type: integer
+                page:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                per_page:
+                  type: string
+              required:
+                - staff_id
+  "/api/v3/get_client_visit":
+    post:
+      tags:
+        - Admin
+      summary: 7.16 Get Client Info (Client Profile - Visit)
+      description: "Controller: `BookingHistory/get_client_visit`"
+      operationId: post__api_v3_get_client_visit
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                language_id:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                page:
+                  type: integer
+                per_page:
+                  type: string
+              required:
+                - staff_id
+  "/api/v3/get_contact_logs":
+    get:
+      tags:
+        - Admin
+      summary: 7.18 Get Contact Logs
+      description: "Controller: `ContactLogs/get_contact_logs`"
+      operationId: get__api_v3_get_contact_logs
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: client_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_zoom_classes":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/get_zoom_classes
+      description: "Controller: `Zoom/zoom_class`"
+      operationId: get__api_v3_get_zoom_classes
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/reset_password_by_username_rssid":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/reset_password_by_username_rssid
+      description: "Controller: `User/reset_password_by_username_rssid`"
+      operationId: post__api_v3_reset_password_by_username_rssid
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                rssid:
+                  type: string
+              required:
+                - password
+                - rssid
+                - username
+  "/api/v3/search_client":
+    post:
+      tags:
+        - Admin
+      summary: 7.12 Get Client
+      description: "Controller: `User/search_client`"
+      operationId: post__api_v3_search_client
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                staff_id:
+                  type: integer
+                region_id:
+                  type: integer
+                input:
+                  type: string
+              required:
+                - input
+                - password
+                - region_id
+                - staff_id
+                - username
+  "/api/v3/search_temp_profile":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/search_temp_profile
+      description: "Controller: `TempProfile/search_temp_profile`"
+      operationId: post__api_v3_search_temp_profile
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                input:
+                  type: string
+  "/api/v3/send_to_client":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/send_to_client
+      description: "Controller: `Zoom/send_to_client`"
+      operationId: post__api_v3_send_to_client
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                class_id:
+                  type: integer
+  "/api/v3/send_to_teacher":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/send_to_teacher
+      description: "Controller: `Zoom/send_to_teacher`"
+      operationId: post__api_v3_send_to_teacher
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                class_id:
+                  type: integer
+  "/api/v3/share_recording":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/share_recording
+      description: "Controller: `Zoom/share_recording`"
+      operationId: post__api_v3_share_recording
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                class_id:
+                  type: integer
+  "/api/v3/sync_mbo_client_profile":
+    post:
+      tags:
+        - Admin
+      summary: 7.25 Sync MBO Client Profile
+      description: "Controller: `SyncMboData/sync_mbo_client_profile`"
+      operationId: post__api_v3_sync_mbo_client_profile
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                region_id:
+                  type: integer
+                region_code:
+                  type: string
+                rssid:
+                  type: string
+                lead_id:
+                  type: integer
+                skip_search_index:
+                  type: string
+              required:
+                - region_code
+                - region_id
+                - rssid
+                - staff_id
+  "/api/v3/sync_mbo_client_ptpy_classes":
+    post:
+      tags:
+        - Admin
+      summary: 7.26 Sync MBO Client Appointment
+      description: "Controller: `SyncMboData/sync_mbo_client_ptpy_class`"
+      operationId: post__api_v3_sync_mbo_client_ptpy_classes
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                region_id:
+                  type: integer
+                rssid:
+                  type: string
+              required:
+                - region_id
+                - rssid
+                - staff_id
+  "/api/v3/sync_mbo_client_service":
+    post:
+      tags:
+        - Admin
+      summary: 7.24 Sync MBO Client Service
+      description: "Controller: `SyncMboData/sync_mbo_client_service`"
+      operationId: post__api_v3_sync_mbo_client_service
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                region_id:
+                  type: integer
+                rssid:
+                  type: string
+              required:
+                - region_id
+                - rssid
+                - staff_id
+  "/api/v3/sync_zoom_users":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/sync_zoom_users
+      description: "Controller: `Zoom/sync_zoom_user`"
+      operationId: post__api_v3_sync_zoom_users
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/update_class_details":
+    post:
+      tags:
+        - Admin
+      summary: 7.4 Class Admin Update Class Detail
+      description: "Controller: `ClassAdmin/update_class_details`"
+      operationId: post__api_v3_update_class_details
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                class_id:
+                  type: integer
+                total_capacity:
+                  type: string
+                online_capacity:
+                  type: string
+                language_id:
+                  type: integer
+                is_public:
+                  type: boolean
+                waitlist_capacity:
+                  type: string
+                is_free:
+                  type: boolean
+                is_filmed:
+                  type: boolean
+                is_online:
+                  type: boolean
+                class_type_id:
+                  type: integer
+                mood_id:
+                  type: integer
+                special_class_id:
+                  type: integer
+                special_class_indicator:
+                  type: string
+                start_datetime:
+                  type: string
+                end_datetime:
+                  type: string
+                no_payment:
+                  type: string
+                app_schedule_tab_ids:
+                  type: integer
+                debug:
+                  type: string
+                studio:
+                  type: string
+                teacher_id:
+                  type: integer
+                assistant_ids:
+                  type: integer
+                booking_id:
+                  type: integer
+                waitlist_confirm:
+                  type: string
+                location_ids:
+                  type: integer
+                start_date:
+                  type: string
+                end_date:
+                  type: string
+                service_category:
+                  type: integer
+                teacher:
+                  type: integer
+                class_category:
+                  type: integer
+                class_type:
+                  type: integer
+                color_code:
+                  type: string
+                duration:
+                  type: integer
+                location:
+                  type: integer
+                date:
+                  type: string
+                time:
+                  type: string
+                online:
+                  type: integer
+                isfree:
+                  type: integer
+                public:
+                  type: integer
+                note:
+                  type: string
+                pre_book_time:
+                  type: integer
+                late_cancel:
+                  type: integer
+                t_cap:
+                  type: integer
+                o_cap:
+                  type: integer
+                w_cap:
+                  type: integer
+                assistant:
+                  type: string
+                client_service_id:
+                  type: integer
+              required:
+                - assistant
+                - booking_id
+                - class_category
+                - class_id
+                - class_type
+                - client_service_id
+                - date
+                - duration
+                - end_date
+                - isfree
+                - late_cancel
+                - location
+                - location_ids
+                - note
+                - o_cap
+                - online
+                - public
+                - service_category
+                - staff_id
+                - start_date
+                - studio
+                - t_cap
+                - teacher
+                - time
+                - w_cap
+                - waitlist_confirm
+  "/api/v3/update_contact_logs":
+    post:
+      tags:
+        - Admin
+      summary: 7.19 Update Contact Logs
+      description: "Controller: `ContactLogs/update_follow_up_logs`"
+      operationId: post__api_v3_update_contact_logs
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                client_id:
+                  type: integer
+                contact_log_id:
+                  type: integer
+                follow_up_completed:
+                  type: string
+              required:
+                - client_id
+                - contact_log_id
+                - staff_id
+  "/api/v3/update_meeting":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/update_meeting
+      description: "Controller: `Zoom/update_meeting`"
+      operationId: post__api_v3_update_meeting
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                class_id:
+                  type: integer
+                start_datetime:
+                  type: string
+                class_name:
+                  type: string
+  "/api/v3/upload_workshop_check_in_to_mbo":
+    post:
+      tags:
+        - Admin
+      summary: 7.31 Sync MBO Client Workshop
+      description: "Controller: `SyncMboData/upload_workshop_check_in_to_mbo`"
+      operationId: post__api_v3_upload_workshop_check_in_to_mbo
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                region_id:
+                  type: integer
+              required:
+                - region_id
+                - staff_id
+  "/api/v3/waitlist_confirm":
+    post:
+      tags:
+        - Admin
+      summary: 7.10 Waitlist Confirm
+      description: "Controller: `ClassAdmin/waitlist_confirm`"
+      operationId: post__api_v3_waitlist_confirm
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                booking_id:
+                  type: integer
+                waitlist_confirm:
+                  type: string
+              required:
+                - booking_id
+                - staff_id
+                - waitlist_confirm
+  "/api/v3/zoom_update":
+    post:
+      tags:
+        - Admin
+      summary: POST /api/v3/zoom_update
+      description: "Controller: `Zoom/zoom_update`"
+      operationId: post__api_v3_zoom_update
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                meeting_id:
+                  type: integer
+  "/api/v3/zoom_update_list":
+    get:
+      tags:
+        - Admin
+      summary: GET /api/v3/zoom_update_list
+      description: "Controller: `Zoom/zoom_update_list`"
+      operationId: get__api_v3_zoom_update_list
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

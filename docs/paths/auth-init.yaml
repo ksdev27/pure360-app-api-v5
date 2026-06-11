@@ -1,0 +1,330 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Auth Init
+  version: 3.0.0
+tags:
+  -     name: Auth Init
+paths:
+  "/api/v3/additional_setting":
+    get:
+      tags:
+        - Auth Init
+      summary: Additional Setting
+      description: "Controller: `InitSetting/additional_setting`"
+      operationId: get__api_v3_additional_setting
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/change_password":
+    post:
+      tags:
+        - Auth Init
+      summary: POST /api/v3/change_password
+      description: "Controller: `UserPassword/change_password`"
+      operationId: post__api_v3_change_password
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                old_password:
+                  type: string
+                new_password:
+                  type: string
+  "/api/v3/change_password_by_username":
+    post:
+      tags:
+        - Auth Init
+      summary: POST /api/v3/change_password_by_username
+      description: "Controller: `PasswordReset/change_password_by_username`"
+      operationId: post__api_v3_change_password_by_username
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                username:
+                  type: string
+                password:
+                  type: string
+  "/api/v3/get_allow_purecast_by_username":
+    post:
+      tags:
+        - Auth Init
+      summary: POST /api/v3/get_allow_purecast_by_username
+      description: "Controller: `InitSetting/get_allow_purecast_by_username`"
+      operationId: post__api_v3_get_allow_purecast_by_username
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                username:
+                  type: string
+  "/api/v3/get_app_init_message":
+    get:
+      tags:
+        - Auth Init
+      summary: 2.22 Get App Init Message
+      description: "Controller: `InitSetting/get_app_init_message`"
+      operationId: get__api_v3_get_app_init_message
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: version
+          in: query
+          schema:
+            type: string
+        -
+          name: platform
+          in: query
+          schema:
+            type: string
+  "/api/v3/init_setting":
+    get:
+      tags:
+        - Auth Init
+      summary: 2.2 Init Setting
+      description: "Controller: `InitSetting/init_setting`"
+      operationId: get__api_v3_init_setting
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: device_os
+          in: query
+          schema:
+            type: string
+        -
+          name: device_os_version
+          in: query
+          schema:
+            type: string
+        -
+          name: device_model
+          in: query
+          schema:
+            type: string
+        -
+          name: app_version
+          in: query
+          schema:
+            type: string
+        -
+          name: platform
+          in: query
+          schema:
+            type: string
+        -
+          name: device_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: debug
+          in: query
+          schema:
+            type: string
+  "/api/v3/login":
+    post:
+      tags:
+        - Auth Init
+      summary: 2.3 Login
+      description: "Controller: `user/login`"
+      operationId: post__api_v3_login
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                wechat_open_id:
+                  type: string
+                region_id:
+                  type: integer
+                notification_id:
+                  type: string
+                notification_type:
+                  type: string
+                language_id:
+                  type: integer
+                platform:
+                  type: string
+                uuid:
+                  type: string
+                otp:
+                  type: string
+                jwt:
+                  type: boolean
+                form_data:
+                  type: string
+              required:
+                - password
+                - username
+  "/api/v3/logout":
+    post:
+      tags:
+        - Auth Init
+      summary: 2.4 Logout
+      description: "Controller: `user/logout`"
+      operationId: post__api_v3_logout
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                  description: username of User.
+                password:
+                  type: string
+                  description: password of User.
+                language_id:
+                  type: integer
+                delete_account:
+                  type: boolean
+              required:
+                - password
+                - username
+  "/api/v3/verify_username":
+    post:
+      tags:
+        - Auth Init
+      summary: POST /api/v3/verify_username
+      description: "Controller: `PasswordReset/verify_username`"
+      operationId: post__api_v3_verify_username
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                username:
+                  type: string
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

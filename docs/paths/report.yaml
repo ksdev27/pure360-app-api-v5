@@ -1,0 +1,247 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Report
+  version: 3.0.0
+tags:
+  -     name: Report
+paths:
+  "/api/create_report":
+    get:
+      tags:
+        - Report
+      summary: 8.3 Report - Create
+      description: "Controller: `Report/create_report`"
+      operationId: get__api_create_report
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: start_date
+          in: query
+          schema:
+            type: string
+        -
+          name: end_date
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/delete_report":
+    get:
+      tags:
+        - Report
+      summary: 8.4 Report - Delete
+      description: "Controller: `Report/delete_report`"
+      operationId: get__api_delete_report
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/private_class_complete_report":
+    get:
+      tags:
+        - Report
+      summary: GET /api/private_class_complete_report
+      description: "Controller: `Report/private_class_complete_report`"
+      operationId: get__api_private_class_complete_report
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: sector
+          in: query
+          schema:
+            type: string
+        -
+          name: start_datetime
+          in: query
+          schema:
+            type: string
+        -
+          name: end_datetime
+          in: query
+          schema:
+            type: string
+        -
+          name: region_code
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/report_export":
+    get:
+      tags:
+        - Report
+      summary: 8.6 Report - Export
+      description: "Controller: `Report/report_export`"
+      operationId: get__api_report_export
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/report_status":
+    get:
+      tags:
+        - Report
+      summary: 8.5 Report - Status
+      description: "Controller: `Report/report_status`"
+      operationId: get__api_report_status
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/check_in_report":
+    get:
+      tags:
+        - Report
+      summary: 8.1 Report - Check In
+      description: "Controller: `Report/check_in_report`"
+      operationId: get__api_v3_check_in_report
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: start_date
+          in: query
+          schema:
+            type: string
+        -
+          name: end_date
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/group_x_report":
+    get:
+      tags:
+        - Report
+      summary: 8.2 Report - Group X
+      description: "Controller: `Report/group_x_report`"
+      operationId: get__api_v3_group_x_report
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: start_date
+          in: query
+          schema:
+            type: string
+        -
+          name: end_date
+          in: query
+          schema:
+            type: string
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

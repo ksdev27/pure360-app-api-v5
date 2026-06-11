@@ -1,0 +1,85 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Wechat
+  version: 3.0.0
+tags:
+  -     name: Wechat
+paths:
+  "/api/WeChat/checkAPIStatus":
+    post:
+      tags:
+        - Wechat
+      summary: POST /api/WeChat/checkAPIStatus
+      description: "Controller: `WechatOfficialAccountInterface/checkAPIStatus`"
+      operationId: post__api_WeChat_checkAPIStatus
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/WeChat/getTags":
+    post:
+      tags:
+        - Wechat
+      summary: POST /api/WeChat/getTags
+      description: "Controller: `WechatOfficialAccountInterface/getTags`"
+      operationId: post__api_WeChat_getTags
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/WeChat/sendTemplateMessage":
+    post:
+      tags:
+        - Wechat
+      summary: POST /api/WeChat/sendTemplateMessage
+      description: "Controller: `WechatOfficialAccountInterface/sendTemplateMessage`"
+      operationId: post__api_WeChat_sendTemplateMessage
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

@@ -1,0 +1,74 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - v5 Bookings
+  version: 5.0.0
+tags:
+  - name: V5 Bookings
+paths:
+  /api/v5/bookings:
+    get:
+      tags: [V5 Bookings]
+      summary: List bookings
+      security:
+        - sanctum: []
+      parameters:
+        - name: filter
+          in: query
+          schema:
+            type: string
+            enum: [history]
+      responses:
+        '200':
+          description: Success
+    post:
+      tags: [V5 Bookings]
+      summary: Create booking
+      security:
+        - sanctum: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [class_id]
+              properties:
+                class_id:
+                  type: integer
+      responses:
+        '201':
+          description: Created
+  /api/v5/bookings/{id}:
+    get:
+      tags: [V5 Bookings]
+      summary: Show booking
+      security:
+        - sanctum: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Success
+    delete:
+      tags: [V5 Bookings]
+      summary: Cancel booking
+      security:
+        - sanctum: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Success
+components:
+  securitySchemes:
+    sanctum:
+      type: http
+      scheme: bearer

@@ -1,0 +1,188 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - System
+  version: 3.0.0
+tags:
+  -     name: System
+paths:
+  "/api/check_version":
+    get:
+      tags:
+        - System
+      summary: 2.1 Check Version
+      description: "Controller: `AppVersion/check_api_version`"
+      operationId: get__api_check_version
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: os
+          in: query
+          schema:
+            type: string
+        -
+          name: version_code
+          in: query
+          schema:
+            type: string
+        -
+          name: is_china
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/git/branch":
+    post:
+      tags:
+        - System
+      summary: POST /api/git/branch
+      description: "Controller: `GitVersion/get_branch`"
+      operationId: post__api_git_branch
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/git/check_version":
+    post:
+      tags:
+        - System
+      summary: POST /api/git/check_version
+      description: "Controller: `GitVersion/check_git_version`"
+      operationId: post__api_git_check_version
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/git/show":
+    post:
+      tags:
+        - System
+      summary: POST /api/git/show
+      description: "Controller: `GitVersion/show`"
+      operationId: post__api_git_show
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/health_check/sys_cpu":
+    post:
+      tags:
+        - System
+      summary: POST /api/health_check/sys_cpu
+      description: "Controller: `HealthCheck/sys_cpu`"
+      operationId: post__api_health_check_sys_cpu
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/health_check/sys_ram":
+    post:
+      tags:
+        - System
+      summary: POST /api/health_check/sys_ram
+      description: "Controller: `HealthCheck/sys_ram`"
+      operationId: post__api_health_check_sys_ram
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/routes":
+    post:
+      tags:
+        - System
+      summary: POST /api/routes
+      description: "Controller: `ApiRoutes`"
+      operationId: post__api_routes
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

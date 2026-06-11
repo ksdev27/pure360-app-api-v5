@@ -1,0 +1,449 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Mscrm
+  version: 3.0.0
+tags:
+  -     name: Mscrm
+paths:
+  "/api/v3/add_point":
+    post:
+      tags:
+        - Mscrm
+      summary: POST /api/v3/add_point
+      description: "Controller: `MsCrm/addPoint`"
+      operationId: post__api_v3_add_point
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/app_referral_cr":
+    get:
+      tags:
+        - Mscrm
+      summary: GET /api/v3/app_referral_cr
+      description: "Controller: `MsCrm/crList`"
+      operationId: get__api_v3_app_referral_cr
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: location_code
+          in: query
+          schema:
+            type: string
+  "/api/v3/app_referral_location":
+    get:
+      tags:
+        - Mscrm
+      summary: GET /api/v3/app_referral_location
+      description: "Controller: `MsCrm/locationMaster`"
+      operationId: get__api_v3_app_referral_location
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/br_daily_submit_count":
+    get:
+      tags:
+        - Mscrm
+      summary: GET /api/v3/br_daily_submit_count
+      description: "Controller: `MsCrm/br_daily_submit_count`"
+      operationId: get__api_v3_br_daily_submit_count
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region
+          in: query
+          schema:
+            type: string
+        -
+          name: memberId
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/campaign_redeem_option":
+    post:
+      tags:
+        - Mscrm
+      summary: POST /api/v3/campaign_redeem_option
+      description: "Controller: `MsCrm/campaign_redeem_option`"
+      operationId: post__api_v3_campaign_redeem_option
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                redeemableClientIndex:
+                  type: integer
+                campaignLevelGiftOptionTypeCode:
+                  type: string
+  "/api/v3/campaign_redeemable_option":
+    post:
+      tags:
+        - Mscrm
+      summary: POST /api/v3/campaign_redeemable_option
+      description: "Controller: `MsCrm/campaign_redeemable_option`"
+      operationId: post__api_v3_campaign_redeemable_option
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                redeemableClientIndex:
+                  type: integer
+              required:
+                - redeemableClientIndex
+  "/api/v3/get_member_points":
+    get:
+      tags:
+        - Mscrm
+      summary: GET /api/v3/get_member_points
+      description: "Controller: `MsCrm/member_points`"
+      operationId: get__api_v3_get_member_points
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: currentPoint
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_reward_list":
+    get:
+      tags:
+        - Mscrm
+      summary: GET /api/v3/get_reward_list
+      description: "Controller: `MsCrm/reward_list`"
+      operationId: get__api_v3_get_reward_list
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region
+          in: query
+          schema:
+            type: string
+        -
+          name: availableFrom
+          in: query
+          schema:
+            type: string
+        -
+          name: availableTo
+          in: query
+          schema:
+            type: string
+        -
+          name: LanguageCode
+          in: query
+          schema:
+            type: string
+        -
+          name: status
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_voucher":
+    get:
+      tags:
+        - Mscrm
+      summary: GET /api/v3/get_voucher
+      description: "Controller: `MsCrm/voucher_item`"
+      operationId: get__api_v3_get_voucher
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: language
+          in: query
+          schema:
+            type: string
+        -
+          name: voucher_code
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_voucher_list":
+    get:
+      tags:
+        - Mscrm
+      summary: GET /api/v3/get_voucher_list
+      description: "Controller: `MsCrm/voucher_list`"
+      operationId: get__api_v3_get_voucher_list
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/hide_voucher":
+    get:
+      tags:
+        - Mscrm
+      summary: GET /api/v3/hide_voucher
+      description: "Controller: `MsCrm/hideVoucherItem`"
+      operationId: get__api_v3_hide_voucher
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/redeem_reward":
+    post:
+      tags:
+        - Mscrm
+      summary: POST /api/v3/redeem_reward
+      description: "Controller: `MsCrm/redeemReward`"
+      operationId: post__api_v3_redeem_reward
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              additionalProperties: true
+  "/api/v3/signUp":
+    post:
+      tags:
+        - Mscrm
+      summary: POST /api/v3/signUp
+      description: "Controller: `MsCrm/sign_up`"
+      operationId: post__api_v3_signUp
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                region:
+                  type: string
+                firstName:
+                  type: string
+                lastName:
+                  type: string
+                mobilePhone:
+                  type: string
+                phoneNoPrefix:
+                  type: string
+                email:
+                  type: string
+                locationId:
+                  type: string
+                formId:
+                  type: string
+                leadSourceId:
+                  type: string
+                sourceCampaignId:
+                  type: string
+                webPromotion:
+                  type: string
+  "/api/v3/update_app_badge_count":
+    post:
+      tags:
+        - Mscrm
+      summary: POST /api/v3/update_app_badge_count
+      description: "Controller: `MsCrm/updateAppBadgeCount`"
+      operationId: post__api_v3_update_app_badge_count
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                mbo_client_id:
+                  type: integer
+                mbo_client_rssid:
+                  type: string
+                count:
+                  type: string
+                type:
+                  type: string
+                region_code:
+                  type: string
+                campaign_code:
+                  type: string
+                staff_id:
+                  type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

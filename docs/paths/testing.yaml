@@ -1,0 +1,845 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - Testing
+  version: 3.0.0
+tags:
+  -     name: Testing
+paths:
+  "/api/v3/auto_cancel_waitlist":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/auto_cancel_waitlist
+      description: "Controller: `Testing/auto_cancel_waitlist`"
+      operationId: get__api_v3_auto_cancel_waitlist
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/checkJpushStatus":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/checkJpushStatus
+      description: "Controller: `Testing/checkJpushStatus`"
+      operationId: get__api_v3_checkJpushStatus
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/check_evoucher_push_fail_log":
+    post:
+      tags:
+        - Testing
+      summary: POST /api/v3/check_evoucher_push_fail_log
+      description: "Controller: `EvoucherPushLog/check_evoucher_push_fail_log`"
+      operationId: post__api_v3_check_evoucher_push_fail_log
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                start_datetime:
+                  type: string
+                end_datetime:
+                  type: string
+                region_code:
+                  type: string
+              required:
+                - end_datetime
+                - start_datetime
+  "/api/v3/clientSuspension":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/clientSuspension
+      description: "Controller: `Testing/clientSuspension`"
+      operationId: get__api_v3_clientSuspension
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/cny2020voucher":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/cny2020voucher
+      description: "Controller: `Testing/cny2020voucher`"
+      operationId: get__api_v3_cny2020voucher
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/count_penalty":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/count_penalty
+      description: "Controller: `Testing/count_penalty`"
+      operationId: get__api_v3_count_penalty
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: client_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: date
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/db_read_write":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/db_read_write
+      description: "Controller: `Testing/db_read_write`"
+      operationId: get__api_v3_db_read_write
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_class":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/get_class
+      description: "Controller: `Testing/get_class`"
+      operationId: get__api_v3_get_class
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_class_teachers":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/get_class_teachers
+      description: "Controller: `Classes/get_class_teacher`"
+      operationId: get__api_v3_get_class_teachers
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: class_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_mbo_notes":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/get_mbo_notes
+      description: "Controller: `Testing/get_mbo_notes`"
+      operationId: get__api_v3_get_mbo_notes
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_mbo_notes_by_rssid_id":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/get_mbo_notes_by_rssid_id
+      description: "Controller: `Testing/get_mbo_notes_by_rssid`"
+      operationId: get__api_v3_get_mbo_notes_by_rssid_id
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/get_workshop":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/get_workshop
+      description: "Controller: `Testing/get_workshop`"
+      operationId: get__api_v3_get_workshop
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/henry_auto_email":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/henry_auto_email
+      description: "Controller: `Testing/henry_auto_email`"
+      operationId: get__api_v3_henry_auto_email
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/prerequisite":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/prerequisite
+      description: "Controller: `Testing/prerequisite`"
+      operationId: get__api_v3_prerequisite
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: type
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/replace_xmas_service_checkin":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/replace_xmas_service_checkin
+      description: "Controller: `Testing/replace_xmas_service_checkin`"
+      operationId: get__api_v3_replace_xmas_service_checkin
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/send_email_job":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/send_email_job
+      description: "Controller: `Testing/send_email_job`"
+      operationId: get__api_v3_send_email_job
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/test":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/test
+      description: "Controller: `Testing/test`"
+      operationId: get__api_v3_test
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/test_upload_workshop_check_in_to_mbo":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/test_upload_workshop_check_in_to_mbo
+      description: "Controller: `Testing/upload_workshop_check_in_to_mbo`"
+      operationId: get__api_v3_test_upload_workshop_check_in_to_mbo
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/testindex":
+    post:
+      tags:
+        - Testing
+      summary: 7.25 Sync MBO Client Profile
+      description: "Controller: `SyncMboData/sync_mbo_client_profile`"
+      operationId: post__api_v3_testindex
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                staff_id:
+                  type: integer
+                region_id:
+                  type: integer
+                region_code:
+                  type: string
+                rssid:
+                  type: string
+                lead_id:
+                  type: integer
+                skip_search_index:
+                  type: string
+              required:
+                - region_code
+                - region_id
+                - rssid
+                - staff_id
+  "/api/v3/testing_cache":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/testing_cache
+      description: "Controller: `Testing/testing_cache`"
+      operationId: get__api_v3_testing_cache
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: cache_key
+          in: query
+          schema:
+            type: string
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/testing_handlePushQueue":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/testing_handlePushQueue
+      description: "Controller: `Testing/handlePushQueue`"
+      operationId: get__api_v3_testing_handlePushQueue
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/testing_handle_temp_profile":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/testing_handle_temp_profile
+      description: "Controller: `Testing/handleTempProfile`"
+      operationId: get__api_v3_testing_handle_temp_profile
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/testing_keeprun":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/testing_keeprun
+      description: "Controller: `Testing/keeprun`"
+      operationId: get__api_v3_testing_keeprun
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/testing_mark_arrive":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/testing_mark_arrive
+      description: "Controller: `Testing/testing_mark_arrive`"
+      operationId: get__api_v3_testing_mark_arrive
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: appointment_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/testing_remind_pt_service_end":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/testing_remind_pt_service_end
+      description: "Controller: `Testing/remind_pt_service_end`"
+      operationId: get__api_v3_testing_remind_pt_service_end
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/testing_send_complete_push":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/testing_send_complete_push
+      description: "Controller: `Testing/send_complete_push`"
+      operationId: get__api_v3_testing_send_complete_push
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/testing_teacher_check_in_push":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/testing_teacher_check_in_push
+      description: "Controller: `Testing/teacher_check_in_push`"
+      operationId: get__api_v3_testing_teacher_check_in_push
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/testing_wechat_api":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/testing_wechat_api
+      description: "Controller: `Testing/testing_get_wechat_api`"
+      operationId: get__api_v3_testing_wechat_api
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/update_absent_record":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/update_absent_record
+      description: "Controller: `Testing/update_absent_record`"
+      operationId: get__api_v3_update_absent_record
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/update_unpaid_record":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/update_unpaid_record
+      description: "Controller: `Testing/update_unpaid_record`"
+      operationId: get__api_v3_update_unpaid_record
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+  "/api/v3/upload_s3":
+    get:
+      tags:
+        - Testing
+      summary: GET /api/v3/upload_s3
+      description: "Controller: `Testing/test_upload_s3`"
+      operationId: get__api_v3_upload_s3
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      parameters:
+        -
+          name: region_id
+          in: query
+          schema:
+            type: integer
+        -
+          name: language_id
+          in: query
+          schema:
+            type: integer
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true

@@ -1,0 +1,4055 @@
+---
+openapi: 3.0.3
+info:
+  title: PURE 360 App API
+  version: 0.1.0
+  description: |
+    基于项目路由与控制器代码整理的 OpenAPI 文档（初版）。
+
+    - 代码来源：`application/config/routes.php`、`application/config/routes/api/v3.php`、`application/config/routes/api/v5.php`、核心控制器。
+    - 全局鉴权头：`X-Token` + `X-Date`。
+    - 用户登录态接口通常还需要：`X-Authorization` 或 `X-Jwt-Token`。
+    - 统一响应结构：`error` + `data` (+ 可选 `meta`)。
+
+    说明：项目存在大量历史/别名路由，本文件优先覆盖核心业务接口与 v5 主要路径，可在此基础上继续扩展。
+servers:
+- url: "/"
+  description: Relative server root
+tags:
+- name: Auth
+- name: Schedule
+- name: Booking
+- name: Notification
+- name: OTP
+- name: InBody
+- name: Crontab
+- name: V5-Alias
+- name: RoutesPhp
+security:
+- XToken: []
+  XDate: []
+paths:
+  "/api/v3/login":
+    post:
+      tags:
+      - Auth
+      summary: 用户登录（v3）
+      description: 对应 `User::login_post`（`@validate false`）。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/LoginRequest"
+      responses:
+        '200':
+          description: 登录结果
+          content:
+            application/json:
+              schema:
+                allOf:
+                - "$ref": "#/components/schemas/ResponseEnvelope"
+                - type: object
+                  properties:
+                    data:
+                      type: object
+                      properties:
+                        user:
+                          "$ref": "#/components/schemas/User"
+  "/api/v4/login":
+    post:
+      tags:
+      - Auth
+      summary: 用户登录（v4）
+      description: 对应 `User::login_v4_post`。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/LoginV4Request"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/logout":
+    post:
+      tags:
+      - Auth
+      summary: 用户登出
+      description: 对应 `User::logout_post`（需要登录态）。
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                language_id:
+                  type: integer
+                delete_account:
+                  type: boolean
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_schedule":
+    get:
+      tags:
+      - Schedule
+      summary: 查询课表（v3）
+      description: 对应 `Schedule::viewschedule_get`（`@validate optional`）。
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/LanguageId"
+      - name: location_ids
+        in: query
+        schema:
+          type: string
+        description: 多个 location 用 `|` 分隔
+      - name: class_type_ids
+        in: query
+        schema:
+          type: string
+      - name: teacher_ids
+        in: query
+        schema:
+          type: string
+      - name: start_date
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: days
+        in: query
+        schema:
+          type: integer
+          default: 7
+      responses:
+        '200':
+          description: 课表数据
+          content:
+            application/json:
+              schema:
+                allOf:
+                - "$ref": "#/components/schemas/ResponseEnvelope"
+                - type: object
+                  properties:
+                    data:
+                      type: object
+                      properties:
+                        classes:
+                          type: array
+                          items:
+                            "$ref": "#/components/schemas/ScheduleClass"
+  "/api/v3/admin/view_schedule":
+    get:
+      tags:
+      - Schedule
+      summary: 管理员查询课表
+      security:
+      - XToken: []
+        XDate: []
+      parameters:
+      - "$ref": "#/components/parameters/StaffId"
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/booking":
+    post:
+      tags:
+      - Booking
+      summary: 预约课程（v3）
+      description: 对应 `Booking::booking_post`。
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/BookingRequest"
+      responses:
+        '200':
+          description: 预约结果
+          content:
+            application/json:
+              schema:
+                allOf:
+                - "$ref": "#/components/schemas/ResponseEnvelope"
+                - type: object
+                  properties:
+                    data:
+                      "$ref": "#/components/schemas/BookingResult"
+  "/api/v4/booking":
+    post:
+      tags:
+      - Booking
+      summary: 预约课程（v4）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/BookingV4Request"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/cancel_booking":
+    post:
+      tags:
+      - Booking
+      summary: 取消预约（v3）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/CancelBookingRequest"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/cancel_booking'
+      description: '映射: Booking/cancel_booking（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/cancel_booking":
+    post:
+      tags:
+      - Booking
+      summary: 取消预约（v4）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/CancelBookingRequest"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v4/cancel_booking'
+      description: '映射: Booking/cancel_booking_v4（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_booking_history":
+    get:
+      tags:
+      - Booking
+      summary: 获取预约历史
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/Page"
+      - "$ref": "#/components/parameters/PerPage"
+      responses:
+        '200':
+          "$ref": "#/components/responses/PagedSuccess"
+  "/api/v3/view_booking_history":
+    get:
+      tags:
+      - Booking
+      summary: 获取预约历史（兼容接口）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/notification/count_unread":
+    get:
+      tags:
+      - Notification
+      summary: 未读通知数量
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          description: 未读数
+          content:
+            application/json:
+              schema:
+                allOf:
+                - "$ref": "#/components/schemas/ResponseEnvelope"
+                - type: object
+                  properties:
+                    data:
+                      type: object
+                      properties:
+                        unread:
+                          type: integer
+  "/api/v3/notification/list":
+    get:
+      tags:
+      - Notification
+      summary: 通知列表
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/LanguageId"
+      - name: eachPage
+        in: query
+        schema:
+          type: integer
+          default: 10
+      - name: page
+        in: query
+        schema:
+          type: integer
+          default: 1
+      - name: before
+        in: query
+        schema:
+          type: string
+          format: date-time
+      responses:
+        '200':
+          "$ref": "#/components/responses/PagedSuccess"
+  "/api/v3/notification/update":
+    post:
+      tags:
+      - Notification
+      summary: 更新通知状态
+      description: 支持已读、删除、恢复等更新。
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NotificationUpdateRequest"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/otp/generate":
+    post:
+      tags:
+      - OTP
+      summary: 发送 OTP
+      description: 对应 `Otp::generate_post`（`@validate optional`）。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/OtpGenerateRequest"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/otp/verify":
+    post:
+      tags:
+      - OTP
+      summary: 校验 OTP
+      description: 对应 `Otp::verify_post`（`@validate false`）。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/OtpVerifyRequest"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/inbody/consent_form":
+    post:
+      tags:
+      - InBody
+      summary: 提交 InBody 同意书
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - region_id
+              properties:
+                region_id:
+                  type: integer
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/inbody/revoke_consent":
+    post:
+      tags:
+      - InBody
+      summary: 撤销 InBody 同意
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - region_id
+              properties:
+                region_id:
+                  type: integer
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/inbody/get_consent":
+    get:
+      tags:
+      - InBody
+      summary: 查询 InBody 同意状态
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/inbody/get_result_list":
+    get:
+      tags:
+      - InBody
+      summary: 查询 InBody 结果列表
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - name: start_date
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/inbody/get_result_details":
+    get:
+      tags:
+      - InBody
+      summary: 查询 InBody 结果详情
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - name: datetime
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/crontab":
+    get:
+      tags:
+      - Crontab
+      summary: Crontab 列表（Admin）
+      security:
+      - XToken: []
+        XDate: []
+      parameters:
+      - "$ref": "#/components/parameters/StaffId"
+      - name: order
+        in: query
+        schema:
+          type: string
+          enum:
+          - id
+          - created
+          - last_modified
+      - name: sort
+        in: query
+        schema:
+          type: string
+          enum:
+          - ASC
+          - DESC
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+    post:
+      tags:
+      - Crontab
+      summary: 创建 Crontab（Admin）
+      security:
+      - XToken: []
+        XDate: []
+      parameters:
+      - "$ref": "#/components/parameters/StaffId"
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                name:
+                  type: string
+                expression:
+                  type: string
+                command:
+                  type: string
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/crontab/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    - "$ref": "#/components/parameters/StaffId"
+    get:
+      tags:
+      - Crontab
+      summary: Crontab 详情（Admin）
+      security:
+      - XToken: []
+        XDate: []
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+    post:
+      tags:
+      - Crontab
+      summary: 更新 Crontab（Admin）
+      security:
+      - XToken: []
+        XDate: []
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum:
+                  - PENDING
+                  - COMPLETED
+                  - IGNORE
+                expression:
+                  type: string
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+    delete:
+      tags:
+      - Crontab
+      summary: 删除 Crontab（Admin）
+      security:
+      - XToken: []
+        XDate: []
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/crontab/{id}/logs":
+    get:
+      tags:
+      - Crontab
+      summary: Crontab 日志（Admin）
+      security:
+      - XToken: []
+        XDate: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - "$ref": "#/components/parameters/StaffId"
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 20
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/crontab/{id}/{force}":
+    delete:
+      tags:
+      - Crontab
+      summary: 强制删除 Crontab（Admin）
+      security:
+      - XToken: []
+        XDate: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+      - name: force
+        in: path
+        required: true
+        schema:
+          type: string
+      - "$ref": "#/components/parameters/StaffId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/client/login":
+    post:
+      tags:
+      - V5-Alias
+      - Auth
+      summary: v5 登录别名
+      description: 路由映射到 `User/login_post`。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/LoginRequest"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/client/logout":
+    post:
+      tags:
+      - V5-Alias
+      - Auth
+      summary: v5 登出别名
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/schedule":
+    get:
+      tags:
+      - V5-Alias
+      - Schedule
+      summary: v5 课表别名
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/class/booking":
+    post:
+      tags:
+      - V5-Alias
+      - Booking
+      summary: v5 预约别名
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/BookingRequest"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/class/cancel-booking":
+    post:
+      tags:
+      - V5-Alias
+      - Booking
+      summary: v5 取消预约别名
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/CancelBookingRequest"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/notification/list":
+    get:
+      tags:
+      - V5-Alias
+      - Notification
+      summary: v5 通知列表别名
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - name: eachPage
+        in: query
+        schema:
+          type: integer
+          default: 10
+      - name: page
+        in: query
+        schema:
+          type: integer
+          default: 1
+      responses:
+        '200':
+          "$ref": "#/components/responses/PagedSuccess"
+  "/api/v5/notification/update":
+    post:
+      tags:
+      - V5-Alias
+      - Notification
+      summary: v5 通知更新别名
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/NotificationUpdateRequest"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/admin/client/search":
+    post:
+      tags:
+      - V5-Alias
+      summary: v5 管理员搜索客户（别名）
+      security:
+      - XToken: []
+        XDate: []
+      parameters:
+      - "$ref": "#/components/parameters/StaffId"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                keyword:
+                  type: string
+                region_id:
+                  type: integer
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/init_setting":
+    get:
+      tags:
+      - V5-Alias
+      summary: 初始化配置（v3）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/LanguageId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/init_setting'
+      description: '映射: InitSetting/init_setting（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/additional_setting":
+    get:
+      tags:
+      - V5-Alias
+      summary: 扩展配置（v3）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/additional_setting'
+      description: '映射: InitSetting/additional_setting（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_teacher":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看老师列表（v3）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/LanguageId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/view_teacher":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看老师列表（v4）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/LanguageId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_classtype":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看课程类型（v3）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/LanguageId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/view_classtype":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看课程类型（v4）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/LanguageId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_class_mood":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看课程情绪标签
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_class_category":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看课程分类
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_location":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看门店列表
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/LanguageId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_region":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看区域列表
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_level":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看难度等级
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_pillar":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看训练支柱
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_filter_list":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取筛选条件
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - "$ref": "#/components/parameters/LanguageId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_location_notice":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取门店公告
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - name: location_id
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_location_id":
+    get:
+      tags:
+      - V5-Alias
+      summary: 根据条件获取门店ID
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_location_opening_hour":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取门店营业时间
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_urls":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取Dashboard链接
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_up_selling_bar":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取Upselling栏位（v3）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/view_up_selling_bar":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取Upselling栏位（v4）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_language":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取语言列表
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_app_init_message":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取App初始化消息
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_allow_purecast_by_username":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查询用户名是否允许Purecast
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      - name: username
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_favourite_teacher":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取收藏老师（v3）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_favourite_location":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取收藏门店
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_favourite_class_type":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取收藏课程类型（v3）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/get_favourite_class_type":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取收藏课程类型（v4）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/add_favourite":
+    post:
+      tags:
+      - V5-Alias
+      summary: 新增收藏
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                favourite_type:
+                  type: string
+                target_id:
+                  type: integer
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/remove_favourite":
+    post:
+      tags:
+      - V5-Alias
+      summary: 移除收藏
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                favourite_type:
+                  type: string
+                target_id:
+                  type: integer
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/remove_favourite'
+      description: '映射: Client_favourites/remove_favourite（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_profile":
+    post:
+      tags:
+      - V5-Alias
+      summary: 更新用户资料
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_client_setting":
+    post:
+      tags:
+      - V5-Alias
+      summary: 更新用户设置
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_info":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取用户资料
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_client_info":
+    post:
+      tags:
+      - V5-Alias
+      summary: 更新用户资料（Client Info）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_qrcode":
+    get:
+      tags:
+      - V5-Alias
+      summary: 获取用户二维码
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/bind_wechat":
+    post:
+      tags:
+      - V5-Alias
+      summary: 绑定微信（v3）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                wechat_open_id:
+                  type: string
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/bind_wechat":
+    post:
+      tags:
+      - V5-Alias
+      summary: 绑定微信（v4）
+      security:
+      - XToken: []
+        XDate: []
+        XAuthorization: []
+      - XToken: []
+        XDate: []
+        XJwtToken: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                region_id:
+                  type: integer
+                wechat_open_id:
+                  type: string
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/class-type":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看课程类型（v5别名）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/level":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看等级（v5别名）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v5/pillar":
+    get:
+      tags:
+      - V5-Alias
+      summary: 查看支柱（v5别名）
+      parameters:
+      - "$ref": "#/components/parameters/RegionId"
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/health_check/sys_cpu":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/health_check/sys_cpu'
+      description: '映射: HealthCheck/sys_cpu（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/health_check/sys_ram":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/health_check/sys_ram'
+      description: '映射: HealthCheck/sys_ram（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/passwordpage":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: passwordpage'
+      description: '映射: Password/viewPage（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/password_page":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: password_page'
+      description: '映射: Password/viewPage（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/change_pw_page":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: change_pw_page'
+      description: '映射: Password/viewChangePasswordPage（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/reset_password":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: reset_password'
+      description: '映射: Password/resetPassword（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/send_verify":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: send_verify'
+      description: '映射: Password/sendEmailForVerification（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/verify_username":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/verify_username'
+      description: '映射: PasswordReset/verify_username（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/change_password_by_username":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/change_password_by_username'
+      description: '映射: PasswordReset/change_password_by_username（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/referral":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/referral'
+      description: '映射: Referral/add_referrals（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/referral_location":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/referral_location'
+      description: '映射: Referral/location（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/referral_cr":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/referral_cr'
+      description: '映射: Referral/cr（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/referral_campaign":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/referral_campaign'
+      description: '映射: Referral/campaign（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/referral_company":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/referral_company'
+      description: '映射: Referral/company（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/referral_records":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/referral_records'
+      description: '映射: Referral/referrals_list（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/git/show":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/git/show'
+      description: '映射: GitVersion/show（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/git/check_version":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/git/check_version'
+      description: '映射: GitVersion/check_git_version（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/git/branch":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/git/branch'
+      description: '映射: GitVersion/get_branch（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/check_version":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/check_version'
+      description: '映射: AppVersion/check_api_version（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view/medical_clearance":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/view/medical_clearance'
+      description: '映射: user/view_medical_clearance（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view/eform_autopay":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/view/eform_autopay'
+      description: '映射: user/view_eform_autopay（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/view_dashboard_features":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v4/view_dashboard_features'
+      description: '映射: Dashboard/features（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/view_locations_urls":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v4/view_locations_urls'
+      description: '映射: Location/view_locations_urls（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/view_events_urls":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v4/view_events_urls'
+      description: '映射: Location/view_events_urls（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/booking":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/booking'
+      description: '映射: Booking/admin_booking（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/cancel_booking":
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/cancel_booking'
+      description: '映射: Booking/admin_cancel_booking_v3（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/get_booking_history":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/get_booking_history'
+      description: '映射: BookingHistory/admin_superBookingHistory（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/get_booking_history_by_username":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/get_booking_history_by_username'
+      description: '映射: BookingHistory/admin_superBookingHistoryByUsername（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/view_booking_history":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v4/view_booking_history'
+      description: '映射: BookingHistory/bookingHistory_v4（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_visit_history":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_visit_history'
+      description: '映射: ClientHistory/get_visit_history（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_cancel_history":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_cancel_history'
+      description: '映射: ClientHistory/get_cancel_history（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/delete_class":
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/delete_class'
+      description: '映射: Classes/delete_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_notifications":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/update_notifications'
+      description: '映射: Notification/notification_update（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_notification_history":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_notification_history'
+      description: '映射: NotificationHistory/notification_history（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v4/get_favourite_teacher":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v4/get_favourite_teacher'
+      description: '映射: Client_favourites/get_favourite_teacher_v4（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client/password":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client/password'
+      description: '映射: User/update_client_password（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_enews":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_enews'
+      description: '映射: ENews/get_enews（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client/enews/subscription":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client/enews/subscription'
+      description: '映射: ENews/client_subscription（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_suspend":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_suspend'
+      description: '映射: ClientSuspension/suspend（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_suspend_state_updated_send_email":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_suspend_state_updated_send_email'
+      description: '映射: ClientSuspension/suspend_state_updated_send_email（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_rollback_suspension":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_rollback_suspension'
+      description: '映射: ClientSuspension/rollback_suspension（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_suspend_order_update":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_suspend_order_update'
+      description: '映射: ClientSuspension/suspend_order_update（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_unsuspend":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_unsuspend'
+      description: '映射: ClientSuspension/unsuspend（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_terminate":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_terminate'
+      description: '映射: ClientTermination/terminate（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_allow_suspend":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_allow_suspend'
+      description: '映射: ClientSuspension/allow_suspend（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_unsuspendable_statuses":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_unsuspendable_statuses'
+      description: '映射: ClientSuspension/unsuspendable_statuses（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_travel":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_travel'
+      description: '映射: ClientTravel/store（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_firewall":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_firewall'
+      description: '映射: ClientFirewall/store（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_verify":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_verify'
+      description: '映射: ClientVerify/verify（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_status":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_status'
+      description: '映射: admin/Client/status（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/client/checkin":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/client/checkin'
+      description: '映射: admin/Client/checkin（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/client/suspension":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/client/suspension'
+      description: '映射: admin/Client/suspension（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/client/existing":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/client/existing'
+      description: '映射: admin/Client/check_existing（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client/services":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client/services'
+      description: '映射: admin/Client/services（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_punch_in_challenge":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_punch_in_challenge'
+      description: '映射: PunchInChallenge/get_punch_in_challenge（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_campaign_punch_in_challenge":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_campaign_punch_in_challenge'
+      description: '映射: CampaignPunchInChallenge/get_campaign_punch_in_challenge（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/sign_up_punch_in_challenge":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/sign_up_punch_in_challenge'
+      description: '映射: CampaignPunchInChallenge/sign_up_punch_in_challenge（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/punchInChallenge/calculate":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/punchInChallenge/calculate'
+      description: '映射: PunchInChallenge/calculate_punch_in_challenge（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/contact_us/send":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/contact_us/send'
+      description: '映射: ContactUs/send（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_vaccination_record":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_vaccination_record'
+      description: '映射: ClientVaccinationRecord/get_vaccination_record（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_vaccination_record":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/update_vaccination_record'
+      description: '映射: ClientVaccinationRecord/update_vaccination_record（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin_booking":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin_booking'
+      description: '映射: Booking/admin_booking（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin_cancel_booking":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin_cancel_booking'
+      description: '映射: Booking/admin_cancel_booking（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_checkin_schedule":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_checkin_schedule'
+      description: '映射: Schedule/get_checkin_schedule（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_class_details":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/update_class_details'
+      description: '映射: ClassAdmin/update_class_details（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_bookings_by_class":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_bookings_by_class'
+      description: '映射: ClassAdmin/get_bookings_by_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin_check_in":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin_check_in'
+      description: '映射: CheckIn/admin_check_in（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin_check_in_by_qr_code":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin_check_in_by_qr_code'
+      description: '映射: CheckIn/admin_check_in_by_qr_code（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin_sign_in":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin_sign_in'
+      description: '映射: SignIn/admin_sign_in（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_alert":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_client_alert'
+      description: '映射: User/get_client_alert（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/check_module_permission":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/check_module_permission'
+      description: '映射: Permission/check_module_permission（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/waitlist_confirm":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/waitlist_confirm'
+      description: '映射: ClassAdmin/waitlist_confirm（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/class_admin_count":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/class_admin_count'
+      description: '映射: ClassAdmin/class_admin_count（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/search_client":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/search_client'
+      description: '映射: User/search_client（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_profile":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_client_profile'
+      description: '映射: User/get_client_profile（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_schedule":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_client_schedule'
+      description: '映射: BookingHistory/get_client_schedule（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_visit":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_client_visit'
+      description: '映射: BookingHistory/get_client_visit（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_cancellation":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_client_cancellation'
+      description: '映射: BookingHistory/get_client_cancellation（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_contact_logs":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_contact_logs'
+      description: '映射: ContactLogs/get_contact_logs（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_contact_logs":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/update_contact_logs'
+      description: '映射: ContactLogs/update_follow_up_logs（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/batch_contact_logs":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/batch_contact_logs'
+      description: '映射: ContactLogs/batch_contact_logs（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_all_logs":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_all_logs'
+      description: '映射: ContactLogs/get_all_logs（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/add_waitlist_to_class":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/add_waitlist_to_class'
+      description: '映射: ClassAdmin/add_waitlist_to_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/apply_suspension":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/apply_suspension'
+      description: '映射: Suspension/apply_suspension（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/add_contact_logs":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/add_contact_logs'
+      description: '映射: ContactLogs/add_contact_logs（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/client_form":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/client_form'
+      description: '映射: ClientForm/client_form（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/create_zoom_links":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/create_zoom_links'
+      description: '映射: Zoom/zoom_link（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_zoom_classes":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_zoom_classes'
+      description: '映射: Zoom/zoom_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/sync_zoom_users":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/sync_zoom_users'
+      description: '映射: Zoom/sync_zoom_user（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/create_meeting":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/create_meeting'
+      description: '映射: Zoom/create_meeting（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/send_to_teacher":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/send_to_teacher'
+      description: '映射: Zoom/send_to_teacher（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/send_to_client":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/send_to_client'
+      description: '映射: Zoom/send_to_client（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/share_recording":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/share_recording'
+      description: '映射: Zoom/share_recording（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_meeting":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/update_meeting'
+      description: '映射: Zoom/update_meeting（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/zoom_update_list":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/zoom_update_list'
+      description: '映射: Zoom/zoom_update_list（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/zoom_update":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/zoom_update'
+      description: '映射: Zoom/zoom_update（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/class_admin_add_class":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/class_admin_add_class'
+      description: '映射: ClassAdmin/add_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin_reset_password":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin_reset_password'
+      description: '映射: User/reset_password（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/reset_password_by_username_rssid":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/reset_password_by_username_rssid'
+      description: '映射: User/reset_password_by_username_rssid（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/delete_account_by_username_rssid":
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/delete_account_by_username_rssid'
+      description: '映射: User/delete_account_by_username_rssid（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/sync_mbo_client_service":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/sync_mbo_client_service'
+      description: '映射: SyncMboData/sync_mbo_client_service（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/sync_mbo_client_profile":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/sync_mbo_client_profile'
+      description: '映射: SyncMboData/sync_mbo_client_profile（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testindex":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testindex'
+      description: '映射: SyncMboData/sync_mbo_client_profile（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/sync_mbo_client_ptpy_classes":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/sync_mbo_client_ptpy_classes'
+      description: '映射: SyncMboData/sync_mbo_client_ptpy_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_class_by_date_range":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_class_by_date_range'
+      description: '映射: Schedule/get_class_by_date_range（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/change_booking_service":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/change_booking_service'
+      description: '映射: ClassAdmin/change_booking_service（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/class_admin_del_class":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/class_admin_del_class'
+      description: '映射: ClassAdmin/del_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_penalty":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_client_penalty'
+      description: '映射: User/get_client_penalty（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/upload_workshop_check_in_to_mbo":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/upload_workshop_check_in_to_mbo'
+      description: '映射: SyncMboData/upload_workshop_check_in_to_mbo（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin_update_client_profile":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin_update_client_profile'
+      description: '映射: User/admin_update_client_profile（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_notification":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_client_notification'
+      description: '映射: NotificationHistory/get_client_notification（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/create_temp_profile":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/create_temp_profile'
+      description: '映射: TempProfile/create_temp_profile（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/search_temp_profile":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/search_temp_profile'
+      description: '映射: TempProfile/search_temp_profile（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/temp_booking":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/temp_booking'
+      description: '映射: TempProfile/try_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/temp_booking_cancel":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/temp_booking_cancel'
+      description: '映射: TempProfile/try_class_cancel（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/check_in_report":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/check_in_report'
+      description: '映射: Report/check_in_report（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/group_x_report":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/group_x_report'
+      description: '映射: Report/group_x_report（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/create_report":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/create_report'
+      description: '映射: Report/create_report（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/delete_report":
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/delete_report'
+      description: '映射: Report/delete_report（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/report_status":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/report_status'
+      description: '映射: Report/report_status（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/report_export":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/report_export'
+      description: '映射: Report/report_export（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/private_class_complete_report":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/private_class_complete_report'
+      description: '映射: Report/private_class_complete_report（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/cache_info":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/cache_info'
+      description: '映射: Cache/cache_info（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/clean":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/clean'
+      description: '映射: Cache/clean（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/buy_client_service":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/buy_client_service'
+      description: '映射: Mbo/buy_client_service（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_client_service":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/update_client_service'
+      description: '映射: Mbo/update_client_service（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/schedule_tab":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/schedule_tab'
+      description: '映射: AppScheduleTab/get_init_data（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/app_logo":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/app_logo'
+      description: '映射: AppLogo/get_app_logo（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/create_locker_sticker":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/create_locker_sticker'
+      description: '映射: QrCodeGenerator/generate（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/generate-qr-img/{any1}":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/generate-qr-img/(:any)'
+      description: '映射: GenerateQR/generate_qr_image/$1（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+      parameters:
+      - name: any1
+        in: path
+        required: true
+        schema:
+          type: string
+  "/assets/{any1}":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: assets/(:any)'
+      description: '映射: assets/$1（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+      parameters:
+      - name: any1
+        in: path
+        required: true
+        schema:
+          type: string
+  "/api/v3/updateNotifications":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/updateNotifications'
+      description: '映射: Notification/notification_update（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/trigger_send_notification":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/trigger_send_notification'
+      description: '映射: Notification/trigger_send_notification（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/check_cron_job_running":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/check_cron_job_running'
+      description: '映射: Notification/check_cron_job_running（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/send_notification_by_client":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/send_notification_by_client'
+      description: '映射: Notification/send_notification_by_client（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/send_notification_by_staff_app_user":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/send_notification_by_staff_app_user'
+      description: '映射: StaffNotifications/send_notification_by_staff_app_user（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/send_apps_notification_by_client":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/send_apps_notification_by_client'
+      description: '映射: Notification/send_apps_notification_by_client（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_absent_record":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/update_absent_record'
+      description: '映射: Testing/update_absent_record（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/auto_cancel_waitlist":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/auto_cancel_waitlist'
+      description: '映射: Testing/auto_cancel_waitlist（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_workshop":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_workshop'
+      description: '映射: Testing/get_workshop（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_class":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_class'
+      description: '映射: Testing/get_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/upload_s3":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/upload_s3'
+      description: '映射: Testing/test_upload_s3（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_client_profile_from_mbo":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_client_profile_from_mbo'
+      description: '映射: Testing/get_client_profile_from_mbo（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/trigger_send_email":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/trigger_send_email'
+      description: '映射: Testing/trigger_send_email（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_unpaid_record":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/update_unpaid_record'
+      description: '映射: Testing/update_unpaid_record（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_mbo_notes":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_mbo_notes'
+      description: '映射: Testing/get_mbo_notes（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_mbo_notes_by_rssid_id":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_mbo_notes_by_rssid_id'
+      description: '映射: Testing/get_mbo_notes_by_rssid（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/getMboAvialiableClientService":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/getMboAvialiableClientService'
+      description: '映射: Testing/getMboAvialiableClientService（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/test_upload_workshop_check_in_to_mbo":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/test_upload_workshop_check_in_to_mbo'
+      description: '映射: Testing/upload_workshop_check_in_to_mbo（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testing_wechat_api":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testing_wechat_api'
+      description: '映射: Testing/testing_get_wechat_api（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testing_handle_temp_profile":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testing_handle_temp_profile'
+      description: '映射: Testing/handleTempProfile（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testing_remind_pt_service_end":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testing_remind_pt_service_end'
+      description: '映射: Testing/remind_pt_service_end（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/checkJpushStatus":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/checkJpushStatus'
+      description: '映射: Testing/checkJpushStatus（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/henry_auto_email":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/henry_auto_email'
+      description: '映射: Testing/henry_auto_email（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/send_email_job":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/send_email_job'
+      description: '映射: Testing/send_email_job（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/count_penalty":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/count_penalty'
+      description: '映射: Testing/count_penalty（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/db_read_write":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/db_read_write'
+      description: '映射: Testing/db_read_write（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testing_send_complete_push":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testing_send_complete_push'
+      description: '映射: Testing/send_complete_push（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testing_cache":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testing_cache'
+      description: '映射: Testing/testing_cache（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testing_mark_arrive":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testing_mark_arrive'
+      description: '映射: Testing/testing_mark_arrive（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testing_teacher_check_in_push":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testing_teacher_check_in_push'
+      description: '映射: Testing/teacher_check_in_push（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testing_keeprun":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testing_keeprun'
+      description: '映射: Testing/keeprun（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/test":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/test'
+      description: '映射: Testing/test（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/replace_xmas_service_checkin":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/replace_xmas_service_checkin'
+      description: '映射: Testing/replace_xmas_service_checkin（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/check_evoucher_push_fail_log":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/check_evoucher_push_fail_log'
+      description: '映射: EvoucherPushLog/check_evoucher_push_fail_log（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_banners":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_banners'
+      description: '映射: Banner/get_banners（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_home_banners":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_home_banners'
+      description: '映射: Banner/get_home_banners（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_advertisement_template":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_advertisement_template'
+      description: '映射: AdvertisementTemplate/get_advertisement_template（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_my_purchase":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/view_my_purchase'
+      description: '映射: User/get_client_service（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_class_teachers":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_class_teachers'
+      description: '映射: Classes/get_class_teacher（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/testing_handlePushQueue":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/testing_handlePushQueue'
+      description: '映射: Testing/handlePushQueue（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_app_badge_count":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_app_badge_count'
+      description: '映射: AppBadgeCount/get_app_badge_count（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_badge":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/view_badge'
+      description: '映射: Badge/view_badge（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_badge_detail":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/view_badge_detail'
+      description: '映射: Badge/view_badge_detail（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_badge_tree":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/view_badge_tree'
+      description: '映射: Badge/view_badge_tree（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_badge_category":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_badge_category'
+      description: '映射: Badge/get_badge_category（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_badge_group":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_badge_group'
+      description: '映射: Badge/get_badge_group（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/mark_badge_seen":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/mark_badge_seen'
+      description: '映射: Badge/mark_badge_seen（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/view_badge_eligibility":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/view_badge_eligibility'
+      description: '映射: Badge/view_badge_eligibility（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_locker":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_locker'
+      description: '映射: Client_locker/get_locker（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/add_locker":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/add_locker'
+      description: '映射: Client_locker/add_locker（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/delete_locker":
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/delete_locker'
+      description: '映射: Client_locker/delete_locker（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/change_password":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/change_password'
+      description: '映射: UserPassword/change_password（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_referral_text":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_referral_text'
+      description: '映射: BuddyReferral/get_buddy_referral（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_punch_in_challenge_text":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_punch_in_challenge_text'
+      description: '映射: AppText/get_punch_in_challenge（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_privacy_policy":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_privacy_policy'
+      description: '映射: AppText/get_privacy_policy（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_terms_service":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_terms_service'
+      description: '映射: AppText/get_terms_service（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_points_tnc":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_points_tnc'
+      description: '映射: AppText/get_points_tnc（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_points_faq":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_points_faq'
+      description: '映射: AppText/get_points_faq（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_popup_modal":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_popup_modal'
+      description: '映射: AppText/get_popup_modal（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_referral_url":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_referral_url'
+      description: '映射: BuddyReferral/get_buddy_referral_url（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_buddy_referral_text":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_buddy_referral_text'
+      description: '映射: BuddyReferral/get_buddy_referral_text（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_referral_text_for_dev":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_referral_text_for_dev'
+      description: '映射: BuddyReferral/get_buddy_referral（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_fuze_detail":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_fuze_detail'
+      description: '映射: AppText/get_fuze_detail（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_privileges":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_privileges'
+      description: '映射: Privileges/get_privileges（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/send_notification":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/send_notification'
+      description: '映射: V2AdminPanel/send_notification（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/send_class_time_update_notification":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/send_class_time_update_notification'
+      description: '映射: V2AdminPanel/send_class_time_update_notification（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/send_class_teacher_update_notification":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/send_class_teacher_update_notification'
+      description: '映射: V2AdminPanel/send_class_teacher_update_notification（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/class_change_update_notification":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/class_change_update_notification'
+      description: '映射: V2AdminPanel/send_class_change_update_notification（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/merge_profile":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/merge_profile'
+      description: '映射: SyncMboData/merge_profile（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/checkIfMember":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/checkIfMember'
+      description: '映射: MpMiniAppController/checkIfMember（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/getReferralInfo":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/getReferralInfo'
+      description: '映射: MpMiniAppController/getReferralInfo（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_voucher_list":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_voucher_list'
+      description: '映射: MsCrm/voucher_list（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_voucher":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_voucher'
+      description: '映射: MsCrm/voucher_item（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/hide_voucher":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/hide_voucher'
+      description: '映射: MsCrm/hideVoucherItem（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/signUp":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/signUp'
+      description: '映射: MsCrm/sign_up（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/update_app_badge_count":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/update_app_badge_count'
+      description: '映射: MsCrm/updateAppBadgeCount（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/app_referral_location":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/app_referral_location'
+      description: '映射: MsCrm/locationMaster（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/app_referral_cr":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/app_referral_cr'
+      description: '映射: MsCrm/crList（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_member_points":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_member_points'
+      description: '映射: MsCrm/member_points（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_points_history":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_points_history'
+      description: '映射: MsCrm/points_history（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_reward_list":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_reward_list'
+      description: '映射: MsCrm/reward_list（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/add_point":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/add_point'
+      description: '映射: MsCrm/addPoint（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/redeem_reward":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/redeem_reward'
+      description: '映射: MsCrm/redeemReward（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/br_daily_submit_count":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/br_daily_submit_count'
+      description: '映射: MsCrm/br_daily_submit_count（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/campaign_redeemable_option":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/campaign_redeemable_option'
+      description: '映射: MsCrm/campaign_redeemable_option（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/campaign_redeem_option":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/campaign_redeem_option'
+      description: '映射: MsCrm/campaign_redeem_option（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/sync_class":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/sync_class'
+      description: '映射: Classes/sync_class（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_penalty_alert":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_penalty_alert'
+      description: '映射: Alert/get_penalty_alert（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_alert":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_alert'
+      description: '映射: Alert/get_alert（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_events":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_events'
+      description: '映射: EventSchedule/get_events（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_event_details":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_event_details'
+      description: '映射: EventSchedule/get_event_details（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_event_filter":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_event_filter'
+      description: '映射: EventSchedule/get_event_filter（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_copywriting_urls":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_copywriting_urls'
+      description: '映射: Copywriting/get_copywriting_urls（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/prerequisite":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/prerequisite'
+      description: '映射: Testing/prerequisite（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/cny2020voucher":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/cny2020voucher'
+      description: '映射: Testing/cny2020voucher（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/clientSuspension":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/clientSuspension'
+      description: '映射: Testing/clientSuspension（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/video/index":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/video/index'
+      description: '映射: video/index（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/video/tracking":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/video/tracking'
+      description: '映射: video/tracking（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/routes":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/routes'
+      description: '映射: ApiRoutes（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/crontab/{num1}":
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/crontab/(:num)'
+      description: '映射: Crontab/destory/$1（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+      parameters:
+      - name: num1
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/crontab/(:num)'
+      description: '映射: Crontab/update/$1（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+      parameters:
+      - name: num1
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/crontab/(:num)'
+      description: '映射: Crontab/info/$1（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+      parameters:
+      - name: num1
+        in: path
+        required: true
+        schema:
+          type: string
+  "/api/v3/crontab/{num1}/logs":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/crontab/(:num)/logs'
+      description: '映射: Crontab/logs/$1（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+      parameters:
+      - name: num1
+        in: path
+        required: true
+        schema:
+          type: string
+  "/api/v3/crontab/{num1}/{any1}":
+    delete:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/crontab/(:num)/(:any)'
+      description: '映射: Crontab/destory/$1/$2（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+      parameters:
+      - name: num1
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: any1
+        in: path
+        required: true
+        schema:
+          type: string
+  "/api/v3/wechatreferral":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/wechatreferral'
+      description: '映射: WechatReferral/index（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/notifier/webhook":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/notifier/webhook'
+      description: '映射: NotifierWebhook/index（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/email/send":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/email/send'
+      description: '映射: Email/send（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/submit_pos":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/submit_pos'
+      description: '映射: RenewMembership/submit_pos（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/submit_pos":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/submit_pos'
+      description: '映射: RenewMembership/admin_submit_pos（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_reset_credit_rule":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_reset_credit_rule'
+      description: '映射: ResetCredit/getResetCreditRule（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_reset_credit_history":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_reset_credit_history'
+      description: '映射: ResetCredit/getResetCreditHistory（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_reset_credit_summary":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_reset_credit_summary'
+      description: '映射: ResetCredit/getResetCreditSummary（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_possible_book_credit":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_possible_book_credit'
+      description: '映射: ResetCredit/getPossibleBookCredit（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/get_reset_credit_history":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/get_reset_credit_history'
+      description: '映射: ResetCredit/getResetCreditHistoryAdmin（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/admin/get_reset_credit_summary":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/admin/get_reset_credit_summary'
+      description: '映射: ResetCredit/getResetCreditSummaryAdmin（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/get_login_info":
+    get:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/get_login_info'
+      description: '映射: RenewMembership/get_login_info（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+  "/api/v3/generate_pdf":
+    post:
+      tags:
+      - RoutesPhp
+      summary: 'routes.php: api/v3/generate_pdf'
+      description: '映射: RenewMembership/generate_pdf（来源: routes.php）'
+      responses:
+        '200':
+          "$ref": "#/components/responses/StandardSuccess"
+components:
+  securitySchemes:
+    XToken:
+      type: apiKey
+      in: header
+      name: X-Token
+      description: '应用签名 token。通常由 `md5(app_id + app_secret + X-Date)` 计算。
+
+'
+    XDate:
+      type: apiKey
+      in: header
+      name: X-Date
+      description: Unix 时间戳（秒）。会用于签名与过期校验。
+    XAuthorization:
+      type: apiKey
+      in: header
+      name: X-Authorization
+      description: username:sign（用户会话签名）
+    XJwtToken:
+      type: apiKey
+      in: header
+      name: X-Jwt-Token
+      description: JWT 登录态令牌
+  parameters:
+    RegionId:
+      name: region_id
+      in: query
+      required: true
+      schema:
+        type: integer
+      description: 区域 ID
+    LanguageId:
+      name: language_id
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 1
+    StaffId:
+      name: staff_id
+      in: query
+      required: true
+      schema:
+        type: integer
+      description: Admin API 必填
+    Page:
+      name: page
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 1
+    PerPage:
+      name: per_page
+      in: query
+      required: false
+      schema:
+        type: integer
+        default: 10
+  responses:
+    StandardSuccess:
+      description: 标准响应
+      content:
+        application/json:
+          schema:
+            "$ref": "#/components/schemas/ResponseEnvelope"
+    PagedSuccess:
+      description: 含分页信息的响应
+      content:
+        application/json:
+          schema:
+            allOf:
+            - "$ref": "#/components/schemas/ResponseEnvelope"
+            - type: object
+              properties:
+                meta:
+                  "$ref": "#/components/schemas/MetaPagination"
+  schemas:
+    ResponseEnvelope:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          "$ref": "#/components/schemas/ErrorObject"
+        data:
+          nullable: true
+          description: 业务数据，结构按接口变化
+        meta:
+          nullable: true
+          description: 扩展元数据（如分页）
+    ErrorObject:
+      type: object
+      required:
+      - code
+      - message
+      properties:
+        code:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: Success
+        details:
+          nullable: true
+        title:
+          type: string
+          nullable: true
+    MetaPagination:
+      type: object
+      properties:
+        pagination:
+          type: object
+          properties:
+            page:
+              type: integer
+            per_page:
+              type: integer
+            total:
+              type: integer
+            last_page:
+              type: integer
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        first_name:
+          type: string
+        last_name:
+          type: string
+        token:
+          type: string
+        mbo_rssid:
+          type: string
+        mbo_uid:
+          type: string
+        gender:
+          type: string
+          nullable: true
+    LoginRequest:
+      type: object
+      required:
+      - region_id
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+        region_id:
+          type: integer
+        language_id:
+          type: integer
+          default: 1
+        notification_id:
+          type: string
+        notification_type:
+          type: string
+          default: fcm
+        platform:
+          type: string
+        wechat_open_id:
+          type: string
+        uuid:
+          type: string
+          description: OTP 登录场景
+        otp:
+          type: string
+          description: OTP 登录场景
+        jwt:
+          type: boolean
+    LoginV4Request:
+      allOf:
+      - "$ref": "#/components/schemas/LoginRequest"
+      - type: object
+        properties:
+          wechat_login:
+            type: integer
+            enum:
+            - 0
+            - 1
+          wechat_code:
+            type: string
+    BookingRequest:
+      type: object
+      required:
+      - class_id
+      - book_type
+      - booked_from
+      - region_id
+      properties:
+        class_id:
+          type: integer
+        book_type:
+          type: integer
+          description: 预约类型
+        booked_from:
+          type: string
+          description: 来源（app/web 等）
+        region_id:
+          type: integer
+        include_sub_profile:
+          type: boolean
+        bring_friend:
+          type: boolean
+        friend_phone_no:
+          type: string
+        friend_first_name:
+          type: string
+        friend_last_name:
+          type: string
+    BookingV4Request:
+      allOf:
+      - "$ref": "#/components/schemas/BookingRequest"
+      - type: object
+        properties:
+          wechat_code:
+            type: string
+          wechat_formId:
+            type: string
+    BookingResult:
+      type: object
+      properties:
+        button_status:
+          type: integer
+        bring_friend_button_status:
+          type: integer
+        booking_id:
+          type: integer
+        waiting_number:
+          type: integer
+        message:
+          type: string
+        modal_data:
+          type: object
+          nullable: true
+    CancelBookingRequest:
+      type: object
+      required:
+      - booking_id
+      - cancelled_from
+      properties:
+        booking_id:
+          type: integer
+        cancelled_from:
+          type: string
+        late_cancel:
+          type: integer
+          default: 0
+    NotificationUpdateRequest:
+      type: object
+      properties:
+        region_id:
+          type: integer
+        action:
+          type: string
+          enum:
+          - received
+          - read
+          - delete
+          - move_to_inbox
+          - hard_delete
+        notification_id:
+          oneOf:
+          - type: integer
+          - type: array
+            items:
+              type: integer
+          - type: string
+    OtpGenerateRequest:
+      type: object
+      required:
+      - language_id
+      - region_id
+      - channel
+      - template
+      properties:
+        language_id:
+          type: integer
+        region_id:
+          type: integer
+        channel:
+          type: string
+        template:
+          type: string
+        user_type:
+          type: string
+        recipient:
+          type: string
+        form_data:
+          type: object
+          additionalProperties: true
+        ttl:
+          type: integer
+        params:
+          type: object
+          additionalProperties: true
+    OtpVerifyRequest:
+      type: object
+      required:
+      - language_id
+      - region_id
+      - uuid
+      - otp
+      properties:
+        language_id:
+          type: integer
+        region_id:
+          type: integer
+        uuid:
+          type: string
+        otp:
+          type: string
+        form_data:
+          type: object
+          additionalProperties: true
+    ScheduleClass:
+      type: object
+      properties:
+        id:
+          type: integer
+        start_datetime:
+          type: string
+          format: date-time
+        end_datetime:
+          type: string
+          format: date-time
+        start_time_display:
+          type: string
+        duration_min:
+          type: integer
+        button_status:
+          type: integer
+        booking_id:
+          type: integer
+        class_type:
+          type: object
+          properties:
+            id:
+              type: integer
+            name:
+              type: string
+        teacher:
+          type: object
+          properties:
+            id:
+              type: integer
+            name:
+              type: string
+        assistants:
+          type: array
+          items:
+            type: object
+        category:
+          type: string
+          enum:
+          - group
+          - event

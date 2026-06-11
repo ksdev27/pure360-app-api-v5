@@ -1,0 +1,143 @@
+openapi: 3.0.0
+info:
+  title: PURE 360 API - V2 Admin
+  version: 3.0.0
+tags:
+  -     name: V2 Admin
+paths:
+  "/api/v3/class_change_update_notification":
+    post:
+      tags:
+        - V2 Admin
+      summary: POST /api/v3/class_change_update_notification
+      description: "Controller: `V2AdminPanel/send_class_change_update_notification`"
+      operationId: post__api_v3_class_change_update_notification
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                class_id:
+                  type: integer
+                action_type:
+                  type: string
+                origin_class_type_id:
+                  type: integer
+                new_class_type_id:
+                  type: integer
+  "/api/v3/merge_profile":
+    post:
+      tags:
+        - V2 Admin
+      summary: POST /api/v3/merge_profile
+      description: "Controller: `SyncMboData/merge_profile`"
+      operationId: post__api_v3_merge_profile
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                merge_to_client_id:
+                  type: integer
+                merge_from_client_id:
+                  type: integer
+                staff_id:
+                  type: integer
+              required:
+                - merge_from_client_id
+                - merge_to_client_id
+  "/api/v3/send_class_teacher_update_notification":
+    post:
+      tags:
+        - V2 Admin
+      summary: POST /api/v3/send_class_teacher_update_notification
+      description: "Controller: `V2AdminPanel/send_class_teacher_update_notification`"
+      operationId: post__api_v3_send_class_teacher_update_notification
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                class_id:
+                  type: integer
+                action_type:
+                  type: string
+                origin_teacher_id:
+                  type: integer
+                new_teacher_id:
+                  type: integer
+  "/api/v3/send_class_time_update_notification":
+    post:
+      tags:
+        - V2 Admin
+      summary: POST /api/v3/send_class_time_update_notification
+      description: "Controller: `V2AdminPanel/send_class_time_update_notification`"
+      operationId: post__api_v3_send_class_time_update_notification
+      responses:
+        "200":
+          description: Success
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ResponseEnvelope"
+      requestBody:
+        required: false
+        content:
+          "application/json":
+            schema:
+              type: object
+              properties:
+                class_id:
+                  type: integer
+                action_type:
+                  type: string
+                origin_start_datetime:
+                  type: string
+                origin_end_datetime:
+                  type: string
+                new_start_datetime:
+                  type: string
+                new_end_datetime:
+                  type: string
+components:
+  schemas:
+    ResponseEnvelope:
+      type: object
+      properties:
+        error:
+          type: integer
+          example: 0
+          description: 0 = success
+        data:
+          type: object
+          additionalProperties: true
+        meta:
+          type: object
+          additionalProperties: true
