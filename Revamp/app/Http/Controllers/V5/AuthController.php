@@ -9,6 +9,7 @@ use App\Models\LegacyUser;
 use App\Services\Auth\AuthException;
 use App\Services\Auth\AuthService;
 use App\Services\Auth\TokenService;
+use App\Support\ErrorCode;
 use App\Support\V5ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -32,7 +33,7 @@ class AuthController extends Controller
             $user = $userId ? LegacyUser::findById((int) $userId) : null;
 
             if ($user === null) {
-                return V5ApiResponse::error(500, 'Login failed', 500);
+                return V5ApiResponse::keyedError(ErrorCode::FAIL_TO_INSERT_OR_UPDATE, 'login_failed', 500);
             }
 
             $token = $this->authService->issueSanctumToken(
@@ -46,7 +47,7 @@ class AuthController extends Controller
                 'user' => $legacyData['user'],
             ], 200, 'Success', ['api_version' => 'v5']);
         } catch (AuthException $e) {
-            return V5ApiResponse::error($e->errorCode, $e->getMessage());
+            return V5ApiResponse::fromException($e);
         }
     }
 
@@ -80,7 +81,7 @@ class AuthController extends Controller
         $user = $request->user();
 
         if (! $this->tokenService->revokeById($user, $tokenId)) {
-            return V5ApiResponse::error(404, 'Token not found', 404);
+            return V5ApiResponse::keyedError(ErrorCode::NOT_FOUND, 'token_not_found');
         }
 
         return V5ApiResponse::success(['revoked' => true]);

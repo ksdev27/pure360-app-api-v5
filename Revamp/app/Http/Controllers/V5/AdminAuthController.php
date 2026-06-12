@@ -24,7 +24,7 @@ class AdminAuthController extends Controller
 
             return V5ApiResponse::success($result, 200, 'Success', ['api_version' => 'v5', 'role' => 'admin']);
         } catch (AuthException $e) {
-            return V5ApiResponse::error($e->errorCode, $e->getMessage());
+            return V5ApiResponse::fromException($e);
         }
     }
 }

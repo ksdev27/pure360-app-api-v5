@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Models\LegacyUser;
 use App\Support\ApiResponse;
+use App\Support\ErrorCode;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,10 +25,9 @@ class LegacyAdminAuth
             : $request->query('staff_id');
 
         if (empty($staffId) || (int) $staffId < 1) {
-            return ApiResponse::error(
-                400,
-                $request->isMethod('post') ? 'Missing Staff id #1' : 'Missing Staff id #2',
-                400,
+            return ApiResponse::keyedError(
+                ErrorCode::BAD_REQUEST,
+                $request->isMethod('post') ? 'missing_staff_id_post' : 'missing_staff_id_get',
             );
         }
 
@@ -38,11 +38,11 @@ class LegacyAdminAuth
         if ($clientId) {
             $user = LegacyUser::findByUid((int) $clientId);
             if ($user === null) {
-                return ApiResponse::error(401, 'Invalid Client ID #1', 401);
+                return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'invalid_client_id');
             }
             $request->attributes->set('legacy_user', $user);
         } elseif ($meta['must_include_client'] ?? false) {
-            return ApiResponse::error(400, 'Missing Parameters #3', 400);
+            return ApiResponse::keyedError(ErrorCode::BAD_REQUEST, 'missing_parameters_3');
         }
 
         $request->attributes->set('staff_id', (int) $staffId);

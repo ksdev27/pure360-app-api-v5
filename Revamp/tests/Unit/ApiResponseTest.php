@@ -22,10 +22,11 @@ class ApiResponseTest extends TestCase
     #[Test]
     public function it_returns_legacy_error_shape(): void
     {
-        $response = ApiResponse::error(401, 'Unauthorized', 401);
+        $response = ApiResponse::error(401);
         $payload = $response->getData(true);
 
         $this->assertSame(401, $payload['error']['code']);
+        $this->assertSame('Unauthorized', $payload['error']['message']);
         $this->assertNull($payload['data']);
     }
 }

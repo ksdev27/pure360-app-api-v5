@@ -2,12 +2,8 @@
 
 namespace App\Services\Auth;
 
-use RuntimeException;
+use App\Exceptions\ApiException;
 
-class AuthException extends RuntimeException
+class AuthException extends ApiException
 {
-    public function __construct(string $message, public readonly int $errorCode = 400)
-    {
-        parent::__construct($message);
-    }
 }

@@ -44,4 +44,27 @@ class LegacyUser extends Authenticatable
     {
         return static::findById($uid);
     }
+
+    public static function findByRssid(string $rssid, int $regionId): ?self
+    {
+        return static::onRead()
+            ->where('mbo_client_rssid', $rssid)
+            ->where('region', $regionId)
+            ->first();
+    }
+
+    public static function findByUsernameAndRegion(string $username, string $regionCode): ?self
+    {
+        return static::onRead()
+            ->where('username', $username)
+            ->where('region_code', $regionCode)
+            ->first();
+    }
+
+    public function displayRssid(): string
+    {
+        $main = (string) ($this->main_rssid ?? '');
+
+        return $main !== '' ? $main : (string) ($this->mbo_client_rssid ?? '');
+    }
 }

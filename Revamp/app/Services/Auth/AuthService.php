@@ -6,6 +6,7 @@ use App\Integrations\AdminPanel\Pure360AdminPanelBridge;
 use App\Models\LegacyUser;
 use App\Models\Pure360\OtpRecord;
 use App\Repositories\LegacyUserRepository;
+use App\Support\ErrorCode;
 use App\Support\LegacyAuth\LegacyJwtService;
 
 class AuthService
@@ -37,17 +38,17 @@ class AuthService
         if ($wechatOpenId !== '') {
             $user = $this->users->loginByWechat($wechatOpenId, $regionId);
             if ($user === null) {
-                throw new AuthException('No WeChat bind', 447);
+                throw new AuthException(447);
             }
         } elseif ($uuid !== '') {
             $user = $this->loginByOtp($uuid, $otp, $regionId, $languageId, $payload);
         } elseif ($username !== '' && $password !== '') {
             $user = $this->users->login($username, md5($password), $regionId);
             if ($user === null) {
-                throw new AuthException('Invalid username or password', 407);
+                throw new AuthException(ErrorCode::USERNAME_PASSWORD_LOGIN_FAIL);
             }
         } else {
-            throw new AuthException('Invalid username or password', 407);
+            throw new AuthException(ErrorCode::USERNAME_PASSWORD_LOGIN_FAIL);
         }
 
         $sessionId = base64_encode($user->username.time());
@@ -68,12 +69,12 @@ class AuthService
     private function loginByOtp(string $uuid, string $otp, int $regionId, int $languageId, array $payload): LegacyUser
     {
         if ($otp === '') {
-            throw new AuthException('OTP is required', 400);
+            throw new AuthException(ErrorCode::BAD_REQUEST, 'OTP is required');
         }
 
         $record = OtpRecord::findByUuid($uuid);
         if ($record === null) {
-            throw new AuthException('Invalid OTP', 400);
+            throw new AuthException(ErrorCode::BAD_REQUEST, 'Invalid OTP');
         }
 
         $bridge = new Pure360AdminPanelBridge($regionId, $languageId);
@@ -84,12 +85,15 @@ class AuthService
         ]);
 
         if (! ($response['success'] ?? false)) {
-            throw new AuthException($response['body']['error']['message'] ?? 'OTP verification failed', 400);
+            throw new AuthException(
+                ErrorCode::BAD_REQUEST,
+                $response['body']['error']['message'] ?? 'OTP verification failed',
+            );
         }
 
         $user = $this->users->loginByPhone((string) $record->recipient, $regionId);
         if ($user === null) {
-            throw new AuthException('OTP login failed: no profile', 448);
+            throw new AuthException(ErrorCode::OTP_LOGIN_FAIL_NO_PROFILE);
         }
 
         return $user;

@@ -15,6 +15,8 @@ Route::post('change_password_by_username', [PasswordController::class, 'changePa
 Route::post('change_password', [PasswordController::class, 'changePassword']);
 
 require __DIR__.'/view.php';
+require __DIR__.'/profile.php';
+require __DIR__.'/admin.php';
 
 // Unmigrated v3 routes (incl. view_schedule): ProxyToLegacy middleware
 Route::any('{path}', \App\Http\Controllers\V3\LegacyFallbackController::class)

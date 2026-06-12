@@ -5,6 +5,7 @@ namespace App\Http\Controllers\V3;
 use App\Http\Controllers\Controller;
 use App\Models\LegacyUser;
 use App\Support\ApiResponse;
+use App\Support\ErrorCode;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -35,7 +36,7 @@ class PasswordController extends Controller
             ->update(['password' => md5($password)]);
 
         if (! $updated) {
-            return ApiResponse::error(404, 'User not found', 404);
+            return ApiResponse::keyedError(ErrorCode::NOT_FOUND, 'user_not_found');
         }
 
         return ApiResponse::success(['updated' => true]);
@@ -49,7 +50,7 @@ class PasswordController extends Controller
         $newPassword = (string) $request->input('new_password', '');
 
         if ($user->password !== md5($current)) {
-            return ApiResponse::error(400, 'Current password is incorrect', 400);
+            return ApiResponse::error(ErrorCode::CURRENT_PASSWORD_WRONG);
         }
 
         $user->password = md5($newPassword);

@@ -6,6 +6,7 @@ use App\Models\LegacyUser;
 use App\Services\LegacyRouteRegistry;
 use App\Services\RegionContext;
 use App\Support\ApiResponse;
+use App\Support\ErrorCode;
 use App\Support\LegacyAuth\LegacyJwtService;
 use App\Support\LegacyAuth\LegacyTokenValidator;
 use Closure;
@@ -28,18 +29,18 @@ class LegacyV3Auth
         $xDate = $request->header('X-Date');
 
         if (! $xToken || ! $xDate) {
-            return ApiResponse::error(401, 'Invalid Token #1', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'invalid_token_1');
         }
 
         if ($this->tokenValidator->isXTokenExpired($xDate, (int) config('legacy.token_timeout_seconds'))) {
-            return ApiResponse::error(401, 'Invalid Token #3: token expired', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'invalid_token_3');
         }
 
         $meta = $this->routeRegistry->metadata($request);
         $mode = $meta['is_admin'] ? 'admin' : 'app';
 
         if ($mode === 'app' && $this->regionContext->getRegionId() === 3) {
-            return ApiResponse::error(401, 'Invalid region', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'invalid_region');
         }
 
         $fallback = $this->buildFallbackToken($mode, $xDate);
@@ -52,14 +53,14 @@ class LegacyV3Auth
         );
 
         if (! $validation['valid']) {
-            return ApiResponse::error(401, 'Invalid Token #2', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'invalid_token_2');
         }
 
         $uri = $request->getRequestUri();
         $uriPath = explode('?', $uri)[0];
 
         if (! $this->tokenValidator->isRouteAllowed($validation['route_restrictions'], $request->method(), $uriPath)) {
-            return ApiResponse::error(401, 'Access deny', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'access_deny');
         }
 
         if ($meta['is_admin']) {
@@ -107,7 +108,7 @@ class LegacyV3Auth
             return $this->validateJwtAuth($request, $next);
         }
 
-        return ApiResponse::error(401, 'Unauthorized', 401);
+        return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'unauthorized');
     }
 
     private function needsUserValidation(bool|string $validate, Request $request): bool
@@ -129,7 +130,7 @@ class LegacyV3Auth
         $parts = explode(':', $authToken, 2);
 
         if (count($parts) !== 2 || $parts[0] === '') {
-            return ApiResponse::error(401, 'Authorization Invalid #1', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'auth_invalid_1');
         }
 
         [$username, $signature] = $parts;
@@ -137,7 +138,7 @@ class LegacyV3Auth
 
         $users = LegacyUser::findAllByUsername($username);
         if ($users->isEmpty()) {
-            return ApiResponse::error(401, 'Authorization Invalid #2', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'auth_invalid_2');
         }
 
         $fullUrl = $this->buildFullUrl($request);
@@ -168,25 +169,25 @@ class LegacyV3Auth
             }
         }
 
-        return ApiResponse::error(401, 'Authorization Invalid #3', 401);
+        return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'auth_invalid_3');
     }
 
     private function validateJwtAuth(Request $request, Closure $next): Response
     {
         $jwt = $this->jwtService->decode((string) $request->header('X-Jwt-Token'));
         if ($jwt === null) {
-            return ApiResponse::error(401, 'Authorization Invalid #4', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'auth_invalid_4');
         }
 
         $this->throttle($request, (string) $jwt->uid);
 
         $user = LegacyUser::findById((int) $jwt->uid);
         if ($user === null) {
-            return ApiResponse::error(401, 'Authorization Invalid #6', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'auth_invalid_6');
         }
 
         if ($jwt->sid !== $user->session_id) {
-            return ApiResponse::error(401, 'Authorization Invalid #5', 401);
+            return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'auth_invalid_5');
         }
 
         $request->attributes->set('legacy_user', $user);
@@ -206,7 +207,10 @@ class LegacyV3Auth
             : $request->query('staff_id');
 
         if (empty($staffId) || (int) $staffId < 1) {
-            return ApiResponse::error(400, $request->isMethod('post') ? 'Missing Staff id #1' : 'Missing Staff id #2', 400);
+            return ApiResponse::keyedError(
+                ErrorCode::BAD_REQUEST,
+                $request->isMethod('post') ? 'missing_staff_id_post' : 'missing_staff_id_get',
+            );
         }
 
         $clientId = $request->isMethod('post')
@@ -216,11 +220,11 @@ class LegacyV3Auth
         if ($clientId) {
             $user = LegacyUser::findByUid((int) $clientId);
             if ($user === null) {
-                return ApiResponse::error(401, 'Invalid Client ID #1', 401);
+                return ApiResponse::keyedError(ErrorCode::UNAUTHORIZED, 'invalid_client_id');
             }
             $request->attributes->set('legacy_user', $user);
         } elseif ($meta['must_include_client']) {
-            return ApiResponse::error(400, 'Missing Parameters #3', 400);
+            return ApiResponse::keyedError(ErrorCode::BAD_REQUEST, 'missing_parameters_3');
         }
 
         $request->attributes->set('staff_id', (int) $staffId);
@@ -258,7 +262,7 @@ class LegacyV3Auth
 
         if ($count > $limit) {
             throw new \Illuminate\Http\Exceptions\HttpResponseException(
-                ApiResponse::error(429, 'Too Many Requests', 429),
+                ApiResponse::keyedError(ErrorCode::TOO_MANY_REQUESTS, 'too_many_requests'),
             );
         }
     }

@@ -4,6 +4,7 @@ namespace App\Services\Auth;
 
 use App\Models\LegacyStaff;
 use App\Models\LegacyUser;
+use App\Support\ErrorCode;
 
 class AdminAuthService
 {
@@ -19,13 +20,13 @@ class AdminAuthService
     {
         $staff = LegacyStaff::findActive($staffId);
         if ($staff === null) {
-            throw new AuthException('Invalid staff', 401);
+            throw new AuthException(ErrorCode::UNAUTHORIZED, 'Invalid staff');
         }
 
         $systemUserId = (int) config('auth.admin_token_user_id', 1);
         $user = LegacyUser::findById($systemUserId);
         if ($user === null) {
-            throw new AuthException('Admin token user not configured', 500);
+            throw new AuthException(ErrorCode::FAIL_TO_INSERT_OR_UPDATE, 'Admin token user not configured');
         }
 
         $token = $this->tokens->issue(
