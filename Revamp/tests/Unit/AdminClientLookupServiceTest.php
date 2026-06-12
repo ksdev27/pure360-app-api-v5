@@ -21,18 +21,22 @@ class AdminClientLookupServiceTest extends TestCase
     #[Test]
     public function check_existing_requires_email_or_contact_no(): void
     {
-        $this->expectException(ApiException::class);
-        $this->expectExceptionCode(ErrorCode::MISSING_PARAMETERS);
-
-        $this->service->checkExisting([]);
+        try {
+            $this->service->checkExisting([]);
+            $this->fail('Expected ApiException');
+        } catch (ApiException $e) {
+            $this->assertSame(ErrorCode::MISSING_PARAMETERS, $e->errorCode);
+        }
     }
 
     #[Test]
     public function zoom_account_isbind_requires_fields(): void
     {
-        $this->expectException(ApiException::class);
-        $this->expectExceptionCode(ErrorCode::MISSING_PARAMETERS);
-
-        $this->service->zoomAccountIsBound(['region_id' => 1]);
+        try {
+            $this->service->zoomAccountIsBound(['region_id' => 1]);
+            $this->fail('Expected ApiException');
+        } catch (ApiException $e) {
+            $this->assertSame(ErrorCode::MISSING_PARAMETERS, $e->errorCode);
+        }
     }
 }
